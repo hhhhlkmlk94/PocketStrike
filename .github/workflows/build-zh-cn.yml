@@ -152,7 +152,7 @@ jobs:
 
           "$APKSIGNER" verify --verbose --print-certs "$APK_OUT"
 
-          APK_SHA256=$("$APKSIGNER" verify --print-certs "$APK_OUT" | grep -E "Signer #1 certificate SHA-256 digest:" | awk '{print $NF}' | tr '[:upper:]' '[:lower:]')
+          APK_SHA256=$("$APKSIGNER" verify --print-certs "$APK_OUT" | grep -E "certificate SHA-256 digest:" | head -n1 | awk '{print $NF}' | tr '[:upper:]' '[:lower:]')
           echo "$KEYSTORE_BASE64" | tr -d '\r\n' | base64 --decode > /tmp/verify.jks
           KS_SHA256=$(keytool -list -v -keystore /tmp/verify.jks -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" | grep -E "SHA256:" | head -n1 | awk '{print $2}' | tr -d ':' | tr '[:upper:]' '[:lower:]')
           rm -f /tmp/verify.jks
