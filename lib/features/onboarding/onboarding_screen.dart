@@ -23,28 +23,26 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   static const _slides = [
     (
       icon: AppIcons.messageSquare,
-      title: 'Chat with any AI',
-      body: 'OpenAI, Claude, Gemini, Groq, OpenRouter, Ollama — '
-          'or your own endpoint. Streaming, markdown, code highlighting.',
+      title: '畅聊任意 AI 模型',
+      body: '支持 OpenAI、Claude、Gemini、Groq、OpenRouter、Ollama 或自定义接口，'
+          '提供流式输出、Markdown 排版与代码高亮。',
     ),
     (
       icon: AppIcons.bot,
-      title: 'Agent mode',
-      body: 'Let the model plan and act: it calls tools step by step '
-          'while you watch a live timeline — with confirmations for '
-          'risky actions.',
+      title: '智能体模式',
+      body: '让模型自主规划并逐步调用工具执行任务，'
+          '您可实时查看执行时间线，并在高风险操作前进行确认。',
     ),
     (
       icon: AppIcons.plug,
-      title: 'Connect MCP servers',
-      body: 'Plug into Model Context Protocol servers and their tools '
-          'merge straight into your agent.',
+      title: '连接 MCP 服务器',
+      body: '接入 Model Context Protocol 服务器，将外部工具能力直接融合至智能体。',
     ),
     (
       icon: AppIcons.shieldCheck,
-      title: 'Private by design',
-      body: 'API keys live in the device keystore, chats stay on-device, '
-          'and destructive actions always need your approval first.',
+      title: '隐私优先设计',
+      body: 'API 密钥安全存储于设备密钥库中，聊天记录仅保存在本地，'
+          '危险操作始终需要您先行授权。',
     ),
   ];
 
@@ -65,7 +63,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               child: TextButton(
                 onPressed: _finish,
                 child: Text(
-                  'Skip',
+                  '跳过',
                   style: TextStyle(color: tokens.textSecondary),
                 ),
               ),
@@ -148,7 +146,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             Padding(
               padding: const EdgeInsets.all(24),
               child: GlassButton(
-                label: _page == _slides.length - 1 ? 'Get started' : 'Next',
+                label: _page == _slides.length - 1 ? '开始使用' : '下一步',
                 expanded: true,
                 onPressed: () {
                   if (_page == _slides.length - 1) {

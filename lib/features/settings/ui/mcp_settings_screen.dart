@@ -21,13 +21,13 @@ class McpSettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'MCP Servers',
+          'MCP 服务器',
           style: Theme.of(context).textTheme.titleMedium,
         ),
         actions: [
           IconButton(
             icon: const Icon(AppIcons.sparkles, size: 20),
-            tooltip: 'MCP Marketplace',
+            tooltip: 'MCP 市场',
             onPressed: () => McpMarketplaceSheet.show(context),
           ),
           // Top right corner "+ Connect MCP" action button
@@ -35,7 +35,7 @@ class McpSettingsScreen extends ConsumerWidget {
             padding: const EdgeInsets.only(right: 8),
             child: FilledButton.icon(
               icon: const Icon(AppIcons.plus, size: 16),
-              label: const Text('Connect', style: TextStyle(fontSize: 12)),
+              label: const Text('连接', style: TextStyle(fontSize: 12)),
               style: FilledButton.styleFrom(
                 backgroundColor: tokens.accent,
                 foregroundColor: tokens.onAccent,
@@ -52,7 +52,7 @@ class McpSettingsScreen extends ConsumerWidget {
           if (servers.isNotEmpty)
             IconButton(
               icon: const Icon(AppIcons.rotateCcw, size: 18),
-              tooltip: 'Reconnect all',
+              tooltip: '全部重连',
               onPressed: () {
                 ref
                     .read(mcpConnectionsProvider.notifier)
@@ -72,13 +72,12 @@ class McpSettingsScreen extends ConsumerWidget {
                         size: 48, color: tokens.textSecondary),
                     const SizedBox(height: 16),
                     Text(
-                      'No MCP Servers Connected',
+                      '尚未连接 MCP 服务器',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Add Model Context Protocol (MCP) servers to supply live '
-                      'external tools, APIs, and data sources to your AI agent.',
+                      '添加 Model Context Protocol (MCP) 服务器，为您的 AI 智能体提供实时外部工具、API 与数据源。',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: tokens.textSecondary),
                     ),
@@ -87,13 +86,13 @@ class McpSettingsScreen extends ConsumerWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         GlassButton(
-                          label: 'Explore Marketplace',
+                          label: '浏览市场',
                           icon: AppIcons.sparkles,
                           onPressed: () => McpMarketplaceSheet.show(context),
                         ),
                         const SizedBox(width: 12),
                         GlassButton(
-                          label: 'Custom Server',
+                          label: '自定义服务器',
                           icon: AppIcons.plus,
                           onPressed: () => ConnectMcpSheet.show(context),
                         ),
@@ -118,11 +117,11 @@ class McpSettingsScreen extends ConsumerWidget {
                       _ => StatusDotState.idle,
                     };
                     final statusText = switch (conn?.status.name) {
-                      'connected' => 'Connected',
-                      'connecting' => 'Connecting…',
-                      'reconnecting' => 'Reconnecting…',
-                      'error' => 'Connection error',
-                      _ => 'Offline',
+                      'connected' => '已连接',
+                      'connecting' => '正在连接…',
+                      'reconnecting' => '正在重连…',
+                      'error' => '连接错误',
+                      _ => '离线',
                     };
 
                     return Container(
@@ -155,7 +154,7 @@ class McpSettingsScreen extends ConsumerWidget {
                             subtitle: Padding(
                               padding: const EdgeInsets.only(top: 2),
                               child: Text(
-                                '$statusText • ${tools.length} tool${tools.length == 1 ? "" : "s"}\n${server.url}',
+                                '$statusText • ${tools.length} 个工具\n${server.url}',
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: tokens.textSecondary,
@@ -169,7 +168,7 @@ class McpSettingsScreen extends ConsumerWidget {
                               children: [
                                 IconButton(
                                   icon: const Icon(AppIcons.rotateCcw, size: 18),
-                                  tooltip: 'Reconnect',
+                                  tooltip: '重新连接',
                                   onPressed: () => ref
                                       .read(mcpConnectionsProvider.notifier)
                                       .reconnect(server),
@@ -177,7 +176,7 @@ class McpSettingsScreen extends ConsumerWidget {
                                 IconButton(
                                   icon: const Icon(AppIcons.trash2,
                                       color: Colors.redAccent, size: 18),
-                                  tooltip: 'Delete',
+                                  tooltip: '删除',
                                   onPressed: () => ref
                                       .read(mcpActionsProvider)
                                       .deleteServer(server.id),
@@ -198,8 +197,8 @@ class McpSettingsScreen extends ConsumerWidget {
                                       const SizedBox(width: 8),
                                       Text(
                                         conn?.status.name == 'error'
-                                            ? 'Error: ${conn?.errorMessage ?? "Failed to connect"}'
-                                            : 'No tools discovered yet.',
+                                            ? '错误：${conn?.errorMessage ?? "连接失败"}'
+                                            : '暂未发现可用工具。',
                                         style: TextStyle(
                                           fontSize: 12,
                                           color: tokens.textSecondary,
@@ -219,7 +218,7 @@ class McpSettingsScreen extends ConsumerWidget {
                                       const Divider(height: 1),
                                       const SizedBox(height: 10),
                                       Text(
-                                        'DISCOVERED TOOLS (${tools.length}):',
+                                        '已发现的工具（${tools.length}）：',
                                         style: Theme.of(context)
                                             .textTheme
                                             .bodySmall
@@ -315,12 +314,12 @@ class McpSettingsScreen extends ConsumerWidget {
                                                 ),
                                                 child: Text(
                                                   tool.risk == ToolRisk.safe
-                                                      ? 'AUTO'
+                                                      ? '自动'
                                                       : tool.risk ==
                                                               ToolRisk
                                                                   .destructive
-                                                          ? 'DESTRUCTIVE'
-                                                          : 'EXTERNAL',
+                                                          ? '高危'
+                                                          : '外部',
                                                   style: TextStyle(
                                                     fontSize: 9.5,
                                                     fontWeight: FontWeight.bold,
@@ -360,7 +359,7 @@ class McpSettingsScreen extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: GlassButton(
-                        label: 'Marketplace',
+                        label: '服务器市场',
                         icon: AppIcons.sparkles,
                         onPressed: () => McpMarketplaceSheet.show(context),
                       ),
@@ -368,7 +367,7 @@ class McpSettingsScreen extends ConsumerWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: GlassButton(
-                        label: 'Connect Custom',
+                        label: '连接自定义',
                         icon: AppIcons.plus,
                         onPressed: () => ConnectMcpSheet.show(context),
                       ),

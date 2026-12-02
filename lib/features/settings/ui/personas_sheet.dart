@@ -25,7 +25,7 @@ class PersonaSwitcherRow extends ConsumerWidget {
           child: Row(
             children: [
               Text(
-                'PERSONA',
+                '角色设定',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: tokens.textSecondary,
                       letterSpacing: 1.0,
@@ -56,7 +56,7 @@ class PersonaSwitcherRow extends ConsumerWidget {
                         Icon(AppIcons.sliders, size: 11, color: tokens.accent),
                         const SizedBox(width: 4),
                         Text(
-                          'Manage',
+                          '管理',
                           style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w600,
@@ -165,7 +165,7 @@ class PersonasSheet extends ConsumerWidget {
             children: [
               Icon(AppIcons.brain, color: tokens.accent, size: 20),
               const SizedBox(width: 8),
-              Text('System Personas', style: theme.textTheme.titleMedium?.copyWith(fontSize: 16)),
+              Text('系统角色设定', style: theme.textTheme.titleMedium?.copyWith(fontSize: 16)),
               const Spacer(),
               IconButton(
                 icon: const Icon(Icons.close, size: 20),
@@ -222,7 +222,7 @@ class PersonasSheet extends ConsumerWidget {
                                 ),
                               ),
                               child: Text(
-                                'BUILT-IN',
+                                '内置',
                                 style: TextStyle(
                                   fontSize: 9.5,
                                   fontWeight: FontWeight.bold,
@@ -253,7 +253,7 @@ class PersonasSheet extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           GlassButton(
-            label: 'Create Custom Persona',
+            label: '创建自定义角色',
             icon: AppIcons.plus,
             onPressed: () {
               Navigator.pop(context);

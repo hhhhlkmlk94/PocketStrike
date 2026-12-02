@@ -52,9 +52,8 @@ class LocalNotificationService {
 
       const androidDetails = AndroidNotificationDetails(
         'pocketstrike_reminders_channel',
-        'PocketStrike Reminders & Tasks',
-        channelDescription:
-            'Local OS notifications for scheduled agent reminders and cron tasks.',
+        'PocketStrike 提醒与任务',
+        channelDescription: '用于定时智能体提醒与计划任务的本地系统通知。',
         importance: Importance.max,
         priority: Priority.high,
         showWhen: true,
@@ -84,9 +83,8 @@ class LocalNotificationService {
 
       final androidDetails = AndroidNotificationDetails(
         'pocketstrike_downloads_channel',
-        'Model Downloads',
-        channelDescription:
-            'Download progress notifications for offline AI models.',
+        '模型下载',
+        channelDescription: '离线 AI 模型下载进度通知。',
         importance: Importance.low,
         priority: Priority.low,
         showProgress: true,

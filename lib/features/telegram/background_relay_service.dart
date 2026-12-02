@@ -13,8 +13,8 @@ Future<void> initializeBackgroundRelayService() async {
 
   const AndroidNotificationChannel channel = AndroidNotificationChannel(
     kTelegramBackgroundChannelId,
-    'PocketStrike 24/7 Background Relay',
-    description: 'Keeps PocketStrike AI Agent connected to Telegram in the background',
+    'PocketStrike 24/7 后台中继',
+    description: '在后台保持 PocketStrike AI 智能体与 Telegram 的连接',
     importance: Importance.low,
   );
 
@@ -32,8 +32,8 @@ Future<void> initializeBackgroundRelayService() async {
       autoStart: false,
       isForegroundMode: true,
       notificationChannelId: kTelegramBackgroundChannelId,
-      initialNotificationTitle: '⚡ PocketStrike Agent Online',
-      initialNotificationContent: '24/7 Telegram AI Relay Active',
+      initialNotificationTitle: '⚡ PocketStrike 智能体在线',
+      initialNotificationContent: '24/7 Telegram AI 中继已启用',
       foregroundServiceNotificationId: kTelegramNotificationId,
       foregroundServiceTypes: [
         AndroidForegroundType.dataSync,
@@ -64,8 +64,8 @@ void onBackgroundServiceStart(ServiceInstance service) async {
         final timeStr =
             '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
         service.setForegroundNotificationInfo(
-          title: '⚡ PocketStrike AI Agent',
-          content: '24/7 Telegram Relay Active • Last ping $timeStr',
+          title: '⚡ PocketStrike AI 智能体',
+          content: '24/7 Telegram 中继运行中 • 上次心跳 $timeStr',
         );
       }
     }

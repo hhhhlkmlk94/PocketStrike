@@ -183,7 +183,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
       if (extracted != raw && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('✨ Auto-extracted access token from callback URL!'),
+            content: Text('✨ 已从回调 URL 自动提取访问令牌！'),
             duration: Duration(seconds: 2),
           ),
         );
@@ -201,7 +201,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
   Future<void> _test() async {
     final url = _urlController.text.trim();
     if (url.isEmpty) {
-      setState(() => _error = 'Enter a server URL first.');
+      setState(() => _error = '请先输入服务器 URL。');
       return;
     }
     setState(() {
@@ -230,7 +230,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
   Future<void> _save() async {
     final url = _urlController.text.trim();
     final name = _nameController.text.trim().isEmpty
-        ? Uri.tryParse(url)?.host ?? 'MCP Server'
+        ? Uri.tryParse(url)?.host ?? 'MCP 服务器'
         : _nameController.text.trim();
     if (url.isEmpty) return;
     HapticFeedback.selectionClick();
@@ -244,7 +244,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('✅ Connected "$name" successfully!'),
+          content: Text('✅ 已成功连接“$name”！'),
           duration: const Duration(seconds: 2),
         ),
       );
@@ -316,7 +316,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Connect MCP Server',
+                      '连接 MCP 服务器',
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         fontSize: 17,
@@ -360,7 +360,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                                 size: 12, color: tokens.accent),
                             const SizedBox(width: 4),
                             Text(
-                              'Explore',
+                              '浏览市场',
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
@@ -376,7 +376,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Connect Model Context Protocol (MCP) servers to give your AI agent live external tools.',
+                '连接 Model Context Protocol (MCP) 服务器，为您的 AI 智能体提供实时外部工具。',
                 style: theme.textTheme.bodyMedium
                     ?.copyWith(color: tokens.textSecondary, fontSize: 12.5),
               ),
@@ -384,7 +384,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
 
               // Quick Presets
               Text(
-                'QUICK PRESETS',
+                '快捷预设',
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8,
@@ -481,8 +481,8 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
               TextField(
                 controller: _nameController,
                 decoration: InputDecoration(
-                  labelText: 'Server Name (optional)',
-                  hintText: 'e.g. Linear MCP / Notion MCP / GitHub MCP',
+                  labelText: '服务器名称（可选）',
+                  hintText: '例如：Linear MCP / Notion MCP / GitHub MCP',
                   filled: true,
                   fillColor: tokens.glassColor,
                   border: OutlineInputBorder(
@@ -506,7 +506,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                 controller: _urlController,
                 keyboardType: TextInputType.url,
                 decoration: InputDecoration(
-                  labelText: 'Server URL',
+                  labelText: '服务器 URL',
                   hintText: _transport == 'sse'
                       ? 'http://10.84.104.59:8000/sse'
                       : 'https://mcp.example.com/mcp',
@@ -530,7 +530,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
 
               // Transport Selection: Two Switch Buttons (HTTP MCP / SSE MCP)
               Text(
-                'TRANSPORT TYPE',
+                '传输类型',
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8,
@@ -574,7 +574,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
               // Authentication & Credentials Section
               // -------------------------------------------------------------
               Text(
-                'AUTHENTICATION & CREDENTIALS',
+                '认证与凭据',
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8,
@@ -595,12 +595,12 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                 child: Row(
                   children: [
                     _buildAuthModeTab(
-                      label: 'None (Public)',
+                      label: '无认证（公开）',
                       mode: _AuthMode.none,
                       icon: Icons.lock_open_rounded,
                     ),
                     _buildAuthModeTab(
-                      label: 'Header / Token',
+                      label: '请求头 / Token',
                       mode: _AuthMode.token,
                       icon: AppIcons.key,
                     ),
@@ -634,7 +634,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                           Icon(AppIcons.key, color: tokens.accent, size: 16),
                           const SizedBox(width: 8),
                           Text(
-                            'Header Authentication',
+                            '请求头认证',
                             style: theme.textTheme.bodyMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
@@ -659,7 +659,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                                 ),
                               ),
                               child: Text(
-                                _isBearer ? 'Bearer Auth' : 'Custom Header',
+                                _isBearer ? 'Bearer 认证' : '自定义请求头',
                                 style: TextStyle(
                                   fontSize: 10.5,
                                   color: tokens.accent,
@@ -676,8 +676,8 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                         TextField(
                           controller: _headerNameController,
                           decoration: InputDecoration(
-                            labelText: 'Header Key Name',
-                            hintText: 'e.g. X-API-Key, Notion-Version',
+                            labelText: '请求头键名',
+                            hintText: '例如：X-API-Key、Notion-Version',
                             filled: true,
                             fillColor: tokens.glassColor,
                             border: OutlineInputBorder(
@@ -696,11 +696,11 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                         obscureText: _obscureToken,
                         decoration: InputDecoration(
                           labelText: _isBearer
-                              ? 'Access Token / PAT'
-                              : 'Header Value',
+                              ? '访问令牌 / PAT'
+                              : '请求头值',
                           hintText: _isBearer
-                              ? 'e.g. ghp_... or ntn_... or eyJ...'
-                              : 'e.g. secret_api_key_here',
+                              ? '例如：ghp_...、ntn_... 或 eyJ...'
+                              : '例如：secret_api_key_here',
                           filled: true,
                           fillColor: tokens.glassColor,
                           border: OutlineInputBorder(
@@ -725,7 +725,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                               IconButton(
                                 icon: Icon(Icons.paste_rounded,
                                     size: 18, color: tokens.accent),
-                                tooltip: 'Paste Token',
+                                tooltip: '粘贴令牌',
                                 onPressed: () => _pasteTo(_tokenController),
                               ),
                             ],
@@ -735,8 +735,8 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                       const SizedBox(height: 6),
                       Text(
                         _isBearer
-                            ? 'Attached as "Authorization: Bearer <token>" on every HTTP/SSE MCP call.'
-                            : 'Attached as custom header on all MCP requests.',
+                            ? '每次 HTTP/SSE MCP 调用时将附加“Authorization: Bearer <token>”。'
+                            : '在所有 MCP 请求中作为自定义请求头附加。',
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontSize: 10.5,
                           color: tokens.textSecondary,
@@ -773,14 +773,14 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'OAuth 2.0 Authentication',
+                                  'OAuth 2.0 授权认证',
                                   style: theme.textTheme.bodyMedium?.copyWith(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 13.5,
                                   ),
                                 ),
                                 Text(
-                                  'Works with any MCP server that uses OAuth 2.0 authorization.',
+                                  '适用于任何使用 OAuth 2.0 授权的 MCP 服务器。',
                                   style: TextStyle(
                                     fontSize: 10.5,
                                     color: tokens.textSecondary,
@@ -795,7 +795,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
 
                       // Quick Provider Shortcuts
                       Text(
-                        'QUICK SHORTCUTS',
+                        '快捷入口',
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
@@ -810,7 +810,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                           children: [
                             _buildOAuthProviderChip(
                               id: 'custom',
-                              label: 'Any OAuth MCP',
+                              label: '任意 OAuth MCP',
                               icon: AppIcons.globe,
                               defaultAuthUrl: '',
                             ),
@@ -852,10 +852,10 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                         controller: _oauthAuthUrlController,
                         keyboardType: TextInputType.url,
                         decoration: InputDecoration(
-                          labelText: 'OAuth Authorization URL / Portal',
+                          labelText: 'OAuth 授权地址 / 门户',
                           hintText: _oauthProvider == 'custom'
-                              ? 'e.g. https://mcp-server.com/oauth/authorize'
-                              : 'Auth Portal URL',
+                              ? '例如：https://mcp-server.com/oauth/authorize'
+                              : '授权门户 URL',
                           filled: true,
                           fillColor: tokens.glassColor,
                           border: OutlineInputBorder(
@@ -865,7 +865,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                           suffixIcon: IconButton(
                             icon: Icon(Icons.open_in_browser_rounded,
                                 size: 18, color: tokens.accent),
-                            tooltip: 'Open in Browser',
+                            tooltip: '在浏览器中打开',
                             onPressed: () {
                               final url = _oauthAuthUrlController.text.trim();
                               if (url.isNotEmpty) {
@@ -887,8 +887,8 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                               size: 16, color: tokens.accent),
                           label: Text(
                             _oauthAuthUrlController.text.trim().isNotEmpty
-                                ? '1-Tap Open OAuth Portal in Browser'
-                                : 'Open Authorization URL in Browser',
+                                ? '一键在浏览器打开 OAuth 授权门户'
+                                : '在浏览器中打开授权地址',
                             style: const TextStyle(fontSize: 12),
                           ),
                           style: OutlinedButton.styleFrom(
@@ -907,7 +907,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                             } else if (_urlController.text.trim().isNotEmpty) {
                               _launchExternalUrl(_urlController.text.trim());
                             } else {
-                              setState(() => _error = 'Enter an OAuth URL or Server URL first.');
+                              setState(() => _error = '请先输入 OAuth URL 或服务器 URL。');
                             }
                           },
                         ),
@@ -925,8 +925,8 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                           }
                         },
                         decoration: InputDecoration(
-                          labelText: 'Access Token OR Redirect Callback URL',
-                          hintText: 'Paste token (or full redirect URL like https://...#access_token=...)',
+                          labelText: '访问令牌 或 重定向回调 URL',
+                          hintText: '粘贴令牌（或完整回调 URL，如 https://...#access_token=...）',
                           filled: true,
                           fillColor: tokens.glassColor,
                           border: OutlineInputBorder(
@@ -950,7 +950,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                               IconButton(
                                 icon: Icon(Icons.paste_rounded,
                                     size: 18, color: tokens.accent),
-                                tooltip: 'Paste & Auto-Extract Token',
+                                tooltip: '粘贴并自动提取令牌',
                                 onPressed: () =>
                                     _pasteTo(_oauthTokenController),
                               ),
@@ -960,7 +960,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        '💡 Paste either the direct access token or the full redirect URL — PocketStrike auto-extracts the token and stores it with AES-GCM encryption in Android Keystore.',
+                        '💡 可直接粘贴访问令牌或完整的重定向回调 URL —— PocketStrike 会自动提取令牌并使用 AES-GCM 加密保存在 Android Keystore 中。',
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontSize: 10,
                           color: tokens.textSecondary,
@@ -1030,7 +1030,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'Connected! Discovered ${_discoveredTools!.length} tool(s)',
+                              '连接成功！已发现 ${_discoveredTools!.length} 个工具',
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.bold,
@@ -1068,7 +1068,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                                       ),
                                       TextSpan(
                                         text: tool.description ??
-                                            'No description provided',
+                                            '暂无描述',
                                         style: TextStyle(
                                           color: tokens.textSecondary,
                                         ),
@@ -1100,7 +1100,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                                   strokeWidth: 2, color: tokens.accent),
                             )
                           : const Icon(AppIcons.zap, size: 18),
-                      label: Text(_testing ? 'Testing...' : 'Test Connection'),
+                      label: Text(_testing ? '测试中…' : '测试连接'),
                       style: OutlinedButton.styleFrom(
                         side: BorderSide(color: tokens.glassBorder),
                         padding: const EdgeInsets.symmetric(vertical: 14),
@@ -1114,7 +1114,7 @@ class _ConnectMcpSheetState extends ConsumerState<ConnectMcpSheet> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: GlassButton(
-                      label: 'Save Server',
+                      label: '保存服务器',
                       icon: AppIcons.save,
                       onPressed: _save,
                     ),

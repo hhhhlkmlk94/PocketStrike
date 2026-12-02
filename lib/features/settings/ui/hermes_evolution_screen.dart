@@ -52,7 +52,7 @@ class _HermesEvolutionScreenState
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Hermes memory updated successfully!'),
+          content: Text('Hermes 记忆已成功更新！'),
           duration: Duration(seconds: 2),
         ),
       );
@@ -68,29 +68,29 @@ class _HermesEvolutionScreenState
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Hermes Self-Evolving Agent',
+          'Hermes 自进化智能体',
           style: Theme.of(context).textTheme.titleMedium,
         ),
         actions: [
           IconButton(
-            tooltip: 'Reset Memory to Defaults',
+            tooltip: '将记忆重置为默认状态',
             icon: Icon(AppIcons.rotateCcw, size: 18, color: tokens.textSecondary),
             onPressed: () async {
               final confirmed = await showDialog<bool>(
                 context: context,
                 builder: (dialogCtx) => AlertDialog(
-                  title: const Text('Reset Evolution Memory?'),
+                  title: const Text('重置进化记忆？'),
                   content: const Text(
-                    'This will reset USER.md, MEMORY.md, and SOUL.md to default clean states.',
+                    '这会将 USER.md、MEMORY.md 和 SOUL.md 重置为初始干净状态。',
                   ),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(dialogCtx, false),
-                      child: const Text('Cancel'),
+                      child: const Text('取消'),
                     ),
                     FilledButton(
                       onPressed: () => Navigator.pop(dialogCtx, true),
-                      child: const Text('Reset'),
+                      child: const Text('重置'),
                     ),
                   ],
                 ),
@@ -103,7 +103,7 @@ class _HermesEvolutionScreenState
                 _soulController.text = updated.agentSoul;
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Memory reset to clean defaults.')),
+                    const SnackBar(content: Text('记忆已重置为默认状态。')),
                   );
                 }
               }
@@ -140,14 +140,14 @@ class _HermesEvolutionScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Autonomous Self-Evolution',
+                        '自主自我进化',
                         style: Theme.of(context)
                             .textTheme
                             .titleSmall
                             ?.copyWith(fontWeight: FontWeight.bold),
                       ),
                       Text(
-                        'Agent grows with user personality and remembers facts across sessions.',
+                        '智能体会随用户偏好不断成长，并跨会话记忆关键事实。',
                         style: TextStyle(
                             fontSize: 11, color: tokens.textSecondary),
                       ),
@@ -174,7 +174,7 @@ class _HermesEvolutionScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'USER.md (Learned User Personality & Traits)',
+                        'USER.md（学习到的用户个性与特征）',
                         style: Theme.of(context)
                             .textTheme
                             .bodySmall
@@ -214,7 +214,7 @@ class _HermesEvolutionScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'MEMORY.md (Persistent Environment & Task Context)',
+                        'MEMORY.md（持久环境与任务上下文）',
                         style: Theme.of(context)
                             .textTheme
                             .bodySmall
@@ -254,7 +254,7 @@ class _HermesEvolutionScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'SOUL.md (Hermes Agent Identity & Tone)',
+                        'SOUL.md（Hermes 智能体身份与语气）',
                         style: Theme.of(context)
                             .textTheme
                             .bodySmall
@@ -293,7 +293,7 @@ class _HermesEvolutionScreenState
           Padding(
             padding: const EdgeInsets.all(16),
             child: GlassButton(
-              label: 'Save Evolution Memory',
+              label: '保存进化记忆',
               icon: AppIcons.save,
               expanded: true,
               onPressed: _saveCurrentTab,

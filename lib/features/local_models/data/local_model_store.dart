@@ -113,7 +113,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
           contextSize: 2048,
           threads: 4,
           gpuLayers: 0,
-          description: '🔥 Uncensored & abliterated 135M SLM (100MB). Complete freedom with near-zero RAM footprint.',
+          description: '🔥 无审查去对齐 135M 精简模型（100MB），近乎零内存占用的完全自由生成体验。',
           isDefault: true,
           importedAt: DateTime.now(),
         ),
@@ -131,7 +131,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
           contextSize: 2048,
           threads: 4,
           gpuLayers: 0,
-          description: '🔥 Uncensored 360M parameter powerhouse. Higher reasoning without guardrail refusals.',
+          description: '🔥 无审查 360M 参数主力模型，具备更强推理能力且无护栏拒答限制。',
           isDefault: false,
           importedAt: DateTime.now(),
         ),
@@ -149,7 +149,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
           contextSize: 2048,
           threads: 4,
           gpuLayers: 0,
-          description: '🔥 Abliterated Meta Llama 3.2 1B. Fully uncensored instruction-following and creative tasks.',
+          description: '🔥 去对齐 Meta Llama 3.2 1B 模型，完全无审查的指令遵循与创意任务能力。',
           isDefault: false,
           importedAt: DateTime.now(),
         ),
@@ -168,7 +168,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
           contextSize: 2048,
           threads: 4,
           gpuLayers: 0,
-          description: 'Compact 0.5B model with exceptional reasoning & multilingual abilities.',
+          description: '紧凑型 0.5B 模型，具备出色推理与多语言能力。',
           isDefault: false,
           importedAt: DateTime.now(),
         ),
@@ -186,7 +186,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
           contextSize: 2048,
           threads: 4,
           gpuLayers: 0,
-          description: 'Official Meta 1B model. High quality reasoning, coding, and formatting.',
+          description: 'Meta 官方 1B 模型，高质量推理、编程与格式化输出能力。',
           isDefault: false,
           importedAt: DateTime.now(),
         ),
@@ -204,7 +204,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
           contextSize: 2048,
           threads: 4,
           gpuLayers: 0,
-          description: 'Open reasoning model distilled with deep chain-of-thought logic.',
+          description: '开源推理模型，蒸馏自深度思维链逻辑。',
           isDefault: false,
           importedAt: DateTime.now(),
         ),
@@ -222,7 +222,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
           contextSize: 2048,
           threads: 4,
           gpuLayers: 0,
-          description: 'Full 3B powerhouse for advanced reasoning, creative prose, and tool execution.',
+          description: '完整 3B 高性能模型，胜任进阶推理、创意写作与工具调用。',
           isDefault: false,
           importedAt: DateTime.now(),
         ),
@@ -240,7 +240,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
           contextSize: 512,
           threads: 4,
           gpuLayers: 0,
-          description: 'Neural image generator for on-device and local procedural image synthesis.',
+          description: '用于设备端及本地程序化图像合成的神经图像生成器。',
           isDefault: false,
           importedAt: DateTime.now(),
         ),
@@ -378,7 +378,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
       await _saveModels(updated);
       return model;
     } catch (e) {
-      state = state.copyWith(errorMessage: 'Failed to import model: $e');
+      state = state.copyWith(errorMessage: '导入模型失败：$e');
       return null;
     }
   }
@@ -388,7 +388,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
     final url = model.downloadUrl;
     if (url == null || url.isEmpty) {
       state = state.copyWith(
-        errorMessage: 'No direct download URL available for "${model.name}".',
+        errorMessage: '“${model.name}”没有可用的直链下载地址。',
       );
       return;
     }
@@ -474,7 +474,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
             lastNotifUpdate = now;
             notifService.showDownloadProgress(
               id: notifId,
-              title: 'PocketStrike: Downloading ${model.name}',
+              title: 'PocketStrike：正在下载 ${model.name}',
               body: statusStr,
               progress: (progress * 100).toInt(),
               maxProgress: 100,
@@ -495,8 +495,8 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
       // Success notification
       await notifService.showNotification(
         id: notifId,
-        title: '✅ Model Download Complete',
-        body: '${model.name} saved to Downloads folder! Tap to load into RAM.',
+        title: '✅ 模型下载完成',
+        body: '${model.name} 已保存至下载目录！点击可加载到内存。',
       );
 
       int fileSize = model.fileSizeBytes;
@@ -519,7 +519,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
         models: updated,
         clearDownloadingId: true,
         downloadProgress: {...state.downloadProgress, model.id: 1.0},
-        downloadStatus: {...state.downloadStatus, model.id: 'Downloaded'},
+        downloadStatus: {...state.downloadStatus, model.id: '已下载'},
       );
 
       await _saveModels(updated);
@@ -527,13 +527,13 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
       if (cancelToken.isCancelled) {
         state = state.copyWith(
           clearDownloadingId: true,
-          downloadStatus: {...state.downloadStatus, model.id: 'Cancelled'},
+          downloadStatus: {...state.downloadStatus, model.id: '已取消'},
         );
       } else {
         state = state.copyWith(
           clearDownloadingId: true,
-          errorMessage: 'Download failed: $e',
-          downloadStatus: {...state.downloadStatus, model.id: 'Failed'},
+          errorMessage: '下载失败：$e',
+          downloadStatus: {...state.downloadStatus, model.id: '失败'},
         );
       }
       try {
@@ -567,7 +567,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
       state = state.copyWith(
         isLoadingModel: false,
         clearLoadingModelId: true,
-        errorMessage: 'Model configuration not found.',
+        errorMessage: '未找到模型配置。',
       );
       return;
     }
@@ -591,7 +591,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
             isLoadingModel: false,
             clearLoadingModelId: true,
             errorMessage:
-                'GGUF file not found at "$effectivePath". Please download or import the model first.',
+                '在“$effectivePath”未找到 GGUF 文件，请先下载或导入模型。',
           );
           return;
         }
@@ -604,7 +604,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
             isLoadingModel: false,
             clearLoadingModelId: true,
             errorMessage:
-                'Failed to initialize GGUF model weights into RAM. Ensure file is a valid .gguf format.',
+                '未能将 GGUF 模型权重加载到内存，请确保文件为有效的 .gguf 格式。',
           );
           return;
         }
@@ -646,7 +646,7 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
       state = state.copyWith(
         isLoadingModel: false,
         clearLoadingModelId: true,
-        errorMessage: 'Error loading model into RAM: $e',
+        errorMessage: '将模型加载到内存时出错：$e',
       );
     }
   }

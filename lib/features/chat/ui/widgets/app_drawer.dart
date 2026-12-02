@@ -37,7 +37,7 @@ class _AppDrawerState extends ConsumerState<AppDrawer> {
         configs.where((c) => c.isDefault).firstOrNull ?? configs.firstOrNull;
     final activeAiName = activeConfig?.name.isNotEmpty == true
         ? activeConfig!.name
-        : (configs.isNotEmpty ? configs.first.name : 'AI Models');
+        : (configs.isNotEmpty ? configs.first.name : 'AI 模型');
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final screenWidth = MediaQuery.sizeOf(context).width;
     const panelWidth = 285.0;
@@ -155,7 +155,7 @@ class _AppDrawerState extends ConsumerState<AppDrawer> {
                                       size: 13, color: tokens.accent),
                                   const SizedBox(width: 4),
                                   Text(
-                                    'New',
+                                    '新对话',
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
@@ -196,7 +196,7 @@ class _AppDrawerState extends ConsumerState<AppDrawer> {
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
-                                  'Tasks & Reminders',
+                                  '任务与提醒',
                                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                         fontSize: 12.5,
                                         fontWeight: FontWeight.w600,
@@ -218,7 +218,7 @@ class _AppDrawerState extends ConsumerState<AppDrawer> {
                                               .withValues(alpha: 0.4)),
                                     ),
                                     child: Text(
-                                      '$taskCount Tasks',
+                                      '$taskCount 项任务',
                                       style: TextStyle(
                                         fontSize: 10,
                                         color: tokens.accent,
@@ -259,7 +259,7 @@ class _AppDrawerState extends ConsumerState<AppDrawer> {
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
-                                  'AI Image Gallery',
+                                  'AI 图像图库',
                                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                         fontSize: 12.5,
                                         fontWeight: FontWeight.w600,
@@ -281,7 +281,7 @@ class _AppDrawerState extends ConsumerState<AppDrawer> {
                                               .withValues(alpha: 0.4)),
                                     ),
                                     child: Text(
-                                      '$count Img',
+                                      '$count 张',
                                       style: TextStyle(
                                         fontSize: 10,
                                         color: tokens.accent,
@@ -311,7 +311,7 @@ class _AppDrawerState extends ConsumerState<AppDrawer> {
                             .bodyMedium
                             ?.copyWith(fontSize: 12),
                         decoration: InputDecoration(
-                          hintText: 'Search chats',
+                          hintText: '搜索对话',
                           hintStyle: TextStyle(
                               color: tokens.textSecondary, fontSize: 11.5),
                           prefixIcon: Icon(AppIcons.search,
@@ -349,7 +349,7 @@ class _AppDrawerState extends ConsumerState<AppDrawer> {
                       ),
                       loading: () =>
                           const Center(child: CircularProgressIndicator()),
-                      error: (e, _) => Center(child: Text('Error: $e')),
+                      error: (e, _) => Center(child: Text('错误：$e')),
                     ),
                   ),
 
@@ -376,7 +376,7 @@ class _AppDrawerState extends ConsumerState<AppDrawer> {
                             Icon(AppIcons.plug, size: 14, color: tokens.accent),
                             const SizedBox(width: 6),
                             Text(
-                              'MCP SERVERS',
+                              'MCP 服务器',
                               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold,
@@ -391,7 +391,7 @@ class _AppDrawerState extends ConsumerState<AppDrawer> {
                                 context.push(AppRoutes.settingsMcp);
                               },
                               child: Text(
-                                'Manage',
+                                '管理',
                                 style: TextStyle(
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w600,
@@ -449,7 +449,7 @@ class _AppDrawerState extends ConsumerState<AppDrawer> {
                                 child: OutlinedButton.icon(
                                   icon: Icon(AppIcons.plus, size: 13, color: tokens.accent),
                                   label: Text(
-                                    'Connect',
+                                    '连接',
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w600,

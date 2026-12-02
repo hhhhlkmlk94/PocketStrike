@@ -51,7 +51,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     ref.read(chatControllerProvider.notifier).confirmHandler =
         (tool, call) => ConfirmActionSheet.show(
               context,
-              title: 'Run ${tool.name}?',
+              title: '运行 ${tool.name}？',
               description: tool.description,
               arguments: _decodeArgs(call.argumentsJson),
               showAllowAlways: true,
@@ -160,7 +160,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           builder: (drawerContext) => Center(
             child: _GlassIconButton(
               icon: Icons.menu_rounded,
-              tooltip: 'Open sidebar',
+              tooltip: '打开侧边栏',
               onPressed: () => Scaffold.of(drawerContext).openDrawer(),
             ),
           ),
@@ -223,12 +223,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 itemBuilder: (context) => [
                   const PopupMenuItem(
                     value: 'branch',
-                    child: Text('Branch conversation'),
+                    child: Text('创建分支对话'),
                   ),
                   if (chatState.runId != null)
                     const PopupMenuItem(
                       value: 'run',
-                      child: Text('View agent run'),
+                      child: Text('查看智能体运行详情'),
                     ),
                 ],
               ),
@@ -239,7 +239,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             child: _GlassIconButton(
               icon: AppIcons.plus,
               accent: true,
-              tooltip: 'New Chat',
+              tooltip: '新对话',
               onPressed: () {
                 HapticFeedback.lightImpact();
                 ref.read(currentConversationIdProvider.notifier).state = null;
@@ -266,11 +266,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             child: !inputEnabled
                 ? EmptyState(
                     icon: AppIcons.key,
-                    title: 'No AI provider yet',
-                    message: 'PocketStrike needs at least one provider '
-                        'to chat. Add OpenAI, Claude, Gemini, Groq, '
-                        'OpenRouter or Ollama — or switch to Local mode.',
-                    actionLabel: 'Add a provider',
+                    title: '尚未配置 AI 服务商',
+                    message: 'PocketStrike 至少需要一个服务商才能开始对话。请添加 OpenAI、Claude、Gemini、Groq、OpenRouter 或 Ollama，或切换至本地模式。',
+                    actionLabel: '添加服务商',
                     onAction: () => context.push(AppRoutes.settingsProviders),
                   )
                 : (messages.isEmpty && chatState.streamingText.isEmpty)
@@ -282,19 +280,19 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                             : (chatState.agentMode ? AppIcons.bot : AppIcons.messageSquare),
                         title: chatState.localMode
                             ? (activeLocal?.type == LocalModelType.imageModel
-                                ? 'Offline Image Generation'
-                                : '100% Offline Local AI')
-                            : (chatState.agentMode ? 'Autonomous Agent' : 'Start a conversation'),
+                                ? '离线图像生成'
+                                : '100% 离线本地 AI')
+                            : (chatState.agentMode ? '自主智能体' : '开始新对话'),
                         message: chatState.localMode
                             ? (activeLocal != null
                                 ? (activeLocal.isLoadedInRam
-                                    ? '🟢 Loaded in RAM: ${activeLocal.name} (${activeLocal.type == LocalModelType.imageModel ? "${activeLocal.steps} steps" : activeLocal.quantization}, ${activeLocal.formattedRamUsage}). Ready to run!'
-                                    : '⚪ ${activeLocal.name} is not loaded in RAM yet. Tap above to load it into memory.')
-                                : 'Import and load a .gguf or image model to run on-device.')
+                                    ? '🟢 已加载到内存：${activeLocal.name}（${activeLocal.type == LocalModelType.imageModel ? "${activeLocal.steps} 步" : activeLocal.quantization}，${activeLocal.formattedRamUsage}）。已就绪！'
+                                    : '⚪ ${activeLocal.name} 尚未加载到内存，点击上方横幅即可加载。')
+                                : '导入并加载 .gguf 或图像模型以在设备本地运行。')
                             : (chatState.agentMode
-                                ? 'Agent mode is ON — the model can plan and execute tools step by step.'
-                                : 'Ask anything. Switch between Chat, Agent & Local mode above.'),
-                        actionLabel: chatState.localMode ? 'Manage Local Models' : null,
+                                ? '智能体模式已开启 — 模型可以分步规划并调用工具。'
+                                : '想聊什么都可以。在上方切换“对话”、“智能体”与“本地”模式。'),
+                        actionLabel: chatState.localMode ? '管理本地模型' : null,
                         onAction: chatState.localMode
                             ? () => context.push(AppRoutes.settingsLocalModels)
                             : null,
@@ -454,7 +452,7 @@ class _ScrollToBottomFloatingButton extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  'Streaming',
+                  '生成中',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
@@ -541,7 +539,7 @@ class _LocalModelStatusBanner extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          model?.name ?? 'No Model Loaded',
+                          model?.name ?? '未加载模型',
                           style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.bold,
@@ -562,7 +560,7 @@ class _LocalModelStatusBanner extends StatelessWidget {
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
-                          isImage ? '🎨 Image' : '💬 Chat',
+                          isImage ? '🎨 图像' : '💬 对话',
                           style: TextStyle(
                             fontSize: 9.5,
                             fontWeight: FontWeight.w600,
@@ -638,7 +636,7 @@ class _ModeSwitchBar extends ConsumerWidget {
                 context: context,
                 tokens: tokens,
                 icon: AppIcons.messageSquare,
-                label: 'Chat',
+                label: '对话',
                 isSelected: currentMode == ChatMode.chat,
                 onTap: () {
                   if (currentMode != ChatMode.chat) {
@@ -656,7 +654,7 @@ class _ModeSwitchBar extends ConsumerWidget {
                 context: context,
                 tokens: tokens,
                 icon: AppIcons.bot,
-                label: 'Agent',
+                label: '智能体',
                 isSelected: currentMode == ChatMode.agent,
                 onTap: () {
                   if (currentMode != ChatMode.agent) {
@@ -674,7 +672,7 @@ class _ModeSwitchBar extends ConsumerWidget {
                 context: context,
                 tokens: tokens,
                 icon: AppIcons.cpu,
-                label: 'Local',
+                label: '本地',
                 isSelected: currentMode == ChatMode.local,
                 onTap: () {
                   if (currentMode != ChatMode.local) {
@@ -912,7 +910,7 @@ class _ImageGenerationLoadingCardState
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Generating Image…',
+                          '正在生成图像…',
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 13.5,
@@ -1047,7 +1045,7 @@ class _ImageGenerationLoadingCardState
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Synthesizing diffusion steps…',
+                            '正在合成扩散步数…',
                             style: TextStyle(
                               color: tokens.textSecondary,
                               fontSize: 11,

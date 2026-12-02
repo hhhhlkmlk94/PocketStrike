@@ -21,7 +21,7 @@ class AgentRunScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Agent Run Details',
+          '智能体运行详情',
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -44,11 +44,11 @@ class AgentRunScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Run ID: $runId',
+                      Text('运行 ID：$runId',
                           style: Theme.of(context).textTheme.titleSmall),
                       const SizedBox(height: 2),
                       Text(
-                        'Total steps: ${steps.length} · Status: ${chatState.isGenerating ? "Running..." : "Completed"}',
+                        '总步骤数：${steps.length} · 状态：${chatState.isGenerating ? "运行中…" : "已完成"}',
                         style: TextStyle(color: tokens.textSecondary),
                       ),
                     ],

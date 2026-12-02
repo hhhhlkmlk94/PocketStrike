@@ -79,7 +79,7 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
       _focusNode.requestFocus();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('🎙️ Listening... Speak your message'),
+          content: Text('🎙️ 正在聆听… 请说出您的消息'),
           duration: Duration(seconds: 2),
         ),
       );
@@ -138,10 +138,10 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
       ),
       builder: (ctx) {
         final options = [
-          (10, '10 Steps', 'Fast preview inference (~0.8s)'),
-          (20, '20 Steps', 'Balanced quality & speed (~1.5s)'),
-          (30, '30 Steps', 'High detail & sharp latents (~2.2s)'),
-          (50, '50 Steps', 'Ultra fidelity & deep sampling (~3.5s)'),
+          (10, '10 步', '快速预览推理（约 0.8 秒）'),
+          (20, '20 步', '兼顾画质与速度（约 1.5 秒）'),
+          (30, '30 步', '高细节与清晰潜空间（约 2.2 秒）'),
+          (50, '50 步', '极致保真与深度采样（约 3.5 秒）'),
         ];
         return SafeArea(
           child: Padding(
@@ -151,7 +151,7 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Diffusion Generation Steps',
+                  '扩散生成步数',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 12),
@@ -187,11 +187,11 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
       ),
       builder: (ctx) {
         final options = [
-          ('1:1', '1:1 Square', '512 × 512 (Avatars, icons, subjects)'),
-          ('16:9', '16:9 Landscape', '640 × 360 (Wallpapers, sceneries)'),
-          ('9:16', '9:16 Portrait', '360 × 640 (Mobile screens, stories)'),
-          ('4:3', '4:3 Classic', '512 × 384 (Paintings, portraits)'),
-          ('3:4', '3:4 Portrait', '384 × 512 (Characters, posters)'),
+          ('1:1', '1:1 正方形', '512 × 512（头像、图标、主体特写）'),
+          ('16:9', '16:9 横屏', '640 × 360（壁纸、风景场景）'),
+          ('9:16', '9:16 竖屏', '360 × 640（手机屏幕、竖版海报）'),
+          ('4:3', '4:3 经典比例', '512 × 384（画作、人像）'),
+          ('3:4', '3:4 竖版比例', '384 × 512（角色立绘、海报）'),
         ];
         return SafeArea(
           child: Padding(
@@ -201,7 +201,7 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Image Aspect Ratio',
+                  '图像宽高比',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 12),
@@ -237,9 +237,9 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
       ),
       builder: (ctx) {
         final options = [
-          ('Euler A', 'Euler Ancestral', 'Smooth, artistic & fast convergence'),
-          ('DPM++ 2M', 'DPM++ 2M Karras', 'Sharp, crisp textures & high accuracy'),
-          ('DDIM', 'DDIM Direct', 'Deterministic latent trajectories'),
+          ('Euler A', 'Euler Ancestral', '柔和、富有艺术感且收敛迅速'),
+          ('DPM++ 2M', 'DPM++ 2M Karras', '纹理锐利清晰、精准度高'),
+          ('DDIM', 'DDIM Direct', '确定性的潜空间采样轨迹'),
         ];
         return SafeArea(
           child: Padding(
@@ -249,7 +249,7 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Diffusion Sampler',
+                  '扩散采样器',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 12),
@@ -278,13 +278,13 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
   void _inspirePrompt() {
     HapticFeedback.lightImpact();
     final prompts = [
-      'Cyberpunk samurai standing under neon rain reflections',
-      'Enchanted floating crystal castle in an aurora galaxy',
-      'Futuristic robotic cat with glowing azure eyes in garden',
-      'Mystical ancient temple hidden deep inside emerald waterfall',
-      'Astronaut walking on alien desert overlooking a ringed gas giant',
-      'Retro 80s synthwave sports car speeding toward a wireframe sunset',
-      'Cozy wooden cabin in snowy pine forest with glowing fireplace',
+      '霓虹雨夜倒影中的赛博朋克武士',
+      '极光星系中悬浮的魔法水晶城堡',
+      '花园里有着发光蔚蓝双眼的未来机械猫',
+      '隐藏在翡翠瀑布深处的神秘古老神庙',
+      '宇航员漫步在外星沙漠，远眺带光环的气态巨行星',
+      '80年代复古合成波跑车疾驰向线框落日',
+      '雪松林中壁炉温暖闪烁的温馨木屋',
     ];
     final randomPrompt = prompts[(DateTime.now().millisecondsSinceEpoch ~/ 1000) % prompts.length];
     _textController.text = randomPrompt;
@@ -382,7 +382,7 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
                     // Mode Toggle Chip: Switch to Chat LLM
                     _buildImageChip(
                       icon: AppIcons.sparkles,
-                      label: '🎨 Image Gen',
+                      label: '🎨 图像生成',
                       isActive: true,
                       activeColor: Colors.purpleAccent,
                       onTap: () {
@@ -395,7 +395,7 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
                     // Steps selector chip
                     _buildImageChip(
                       icon: AppIcons.sliders,
-                      label: '$currentSteps Steps',
+                      label: '$currentSteps 步',
                       onTap: () => _showStepsPicker(context, currentSteps, activeLocal?.id),
                       tokens: tokens,
                     ),
@@ -422,7 +422,7 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
                     // Inspire prompt button
                     _buildImageChip(
                       icon: Icons.auto_awesome,
-                      label: 'Inspire',
+                      label: '灵感',
                       onTap: _inspirePrompt,
                       tokens: tokens,
                     ),
@@ -446,7 +446,7 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
                   Icon(Icons.fiber_manual_record, size: 10, color: Colors.redAccent),
                   SizedBox(width: 6),
                   Text(
-                    'Listening... Speak now',
+                    '正在聆听… 请说话',
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
@@ -479,7 +479,7 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               IconButton(
-                tooltip: 'Attach files',
+                tooltip: '添加附件',
                 icon: Icon(AppIcons.paperclip,
                     size: 20, color: tokens.textSecondary),
                 onPressed: widget.enabled ? _pickFiles : null,
@@ -496,14 +496,14 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
                   style: Theme.of(context).textTheme.bodyMedium,
                   decoration: InputDecoration(
                     hintText: _isListening
-                        ? 'Listening to your voice…'
+                        ? '正在聆听您的语音…'
                         : (isLocalImage
-                            ? 'Describe image to generate on-device...'
+                            ? '描述要在本地生成的图像…'
                             : (chatState.localMode
-                                ? 'Ask your local GGUF model offline...'
+                                ? '离线向本地 GGUF 模型提问…'
                                 : (widget.enabled
-                                    ? 'Message PocketStrike…'
-                                    : 'Add a provider to start chatting'))),
+                                    ? '给 PocketStrike 发消息…'
+                                    : '请先添加服务商以开始对话'))),
                     hintStyle: TextStyle(
                       color: _isListening
                           ? Colors.redAccent.withValues(alpha: 0.8)
@@ -519,7 +519,7 @@ class _ChatInputBarState extends ConsumerState<ChatInputBar> {
               ),
               // Interactive Microphone Button
               IconButton(
-                tooltip: _isListening ? 'Stop listening' : 'Voice input',
+                tooltip: _isListening ? '停止聆听' : '语音输入',
                 icon: Icon(
                   AppIcons.mic,
                   size: 20,

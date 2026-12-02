@@ -38,8 +38,8 @@ class ConversationList extends ConsumerWidget {
           padding: const EdgeInsets.all(20),
           child: Text(
             query.isEmpty
-                ? 'No conversations yet.\nStart a new chat!'
-                : 'No chats match "$query".',
+                ? '暂无对话记录。\n开始一段新对话吧！'
+                : '没有匹配“$query”的对话。',
             textAlign: TextAlign.center,
             style: Theme.of(context)
                 .textTheme
@@ -58,7 +58,7 @@ class ConversationList extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 6),
       children: [
         if (pinned.isNotEmpty) ...[
-          const _SectionHeader(label: 'Pinned'),
+          const _SectionHeader(label: '已置顶'),
           for (final c in pinned)
             _ConversationTile(conversation: c, isActive: c.id == currentId),
         ],
@@ -80,12 +80,12 @@ class ConversationList extends ConsumerWidget {
           c.updatedAt.year, c.updatedAt.month, c.updatedAt.day);
       final diff = today.difference(date).inDays;
       final label = diff == 0
-          ? 'Today'
+          ? '今天'
           : diff == 1
-              ? 'Yesterday'
+              ? '昨天'
               : diff < 7
-                  ? 'Previous 7 days'
-                  : DateFormat.yMMMM().format(c.updatedAt);
+                  ? '最近 7 天'
+                  : DateFormat('yyyy年M月').format(c.updatedAt);
       groups.putIfAbsent(label, () => []).add(c);
     }
     return groups;
@@ -215,7 +215,7 @@ class _ConversationTile extends ConsumerWidget {
                   dense: true,
                   leading: Icon(AppIcons.edit,
                       size: 18, color: tokens.textSecondary),
-                  title: const Text('Rename', style: TextStyle(fontSize: 13)),
+                  title: const Text('重命名', style: TextStyle(fontSize: 13)),
                   onTap: () async {
                     Navigator.pop(sheetContext);
                     final newTitle = await _promptRename(context);
@@ -233,7 +233,7 @@ class _ConversationTile extends ConsumerWidget {
                     size: 18,
                     color: tokens.textSecondary,
                   ),
-                  title: Text(conversation.pinned ? 'Unpin' : 'Pin',
+                  title: Text(conversation.pinned ? '取消置顶' : '置顶',
                       style: const TextStyle(fontSize: 13)),
                   onTap: () async {
                     Navigator.pop(sheetContext);
@@ -243,7 +243,7 @@ class _ConversationTile extends ConsumerWidget {
                 ListTile(
                   dense: true,
                   leading: const Icon(AppIcons.gitBranch, size: 18),
-                  title: const Text('Branch conversation',
+                  title: const Text('创建分支对话',
                       style: TextStyle(fontSize: 13)),
                   onTap: () async {
                     Navigator.pop(sheetContext);
@@ -260,7 +260,7 @@ class _ConversationTile extends ConsumerWidget {
                   dense: true,
                   leading: const Icon(AppIcons.trash2,
                       size: 18, color: Colors.redAccent),
-                  title: const Text('Delete',
+                  title: const Text('删除',
                       style: TextStyle(fontSize: 13, color: Colors.redAccent)),
                   onTap: () async {
                     Navigator.pop(sheetContext);
@@ -281,21 +281,21 @@ class _ConversationTile extends ConsumerWidget {
     return showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Rename chat'),
+        title: const Text('重命名对话'),
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Chat title'),
+          decoration: const InputDecoration(hintText: '对话标题'),
           onSubmitted: (v) => Navigator.pop(dialogContext, v),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+            child: const Text('取消'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, controller.text),
-            child: const Text('Save'),
+            child: const Text('保存'),
           ),
         ],
       ),

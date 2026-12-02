@@ -55,7 +55,7 @@ class _TelegramSettingsScreenState
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Telegram bridge configured!')),
+        const SnackBar(content: Text('Telegram 桥接配置已保存！')),
       );
     }
   }
@@ -70,11 +70,16 @@ class _TelegramSettingsScreenState
       TelegramBridgeStatus.error => StatusDotState.error,
       TelegramBridgeStatus.disabled => StatusDotState.idle,
     };
+    final statusLabel = switch (state.status) {
+      TelegramBridgeStatus.polling => '运行中',
+      TelegramBridgeStatus.error => '异常',
+      TelegramBridgeStatus.disabled => '已停用',
+    };
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Telegram Bridge',
+          'Telegram 桥接',
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -97,15 +102,14 @@ class _TelegramSettingsScreenState
                     StatusDot(state: statusDotState),
                     const SizedBox(width: 8),
                     Text(
-                      'Status: ${state.status.name.toUpperCase()}',
+                      '状态：$statusLabel',
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Connect a Telegram Bot token to query PocketStrike remotely. '
-                  'Only messages from your allowed Chat ID will be processed.',
+                  '绑定 Telegram Bot Token 即可远程向 PocketStrike 提问。仅会处理来自授权 Chat ID 的消息。',
                   style: TextStyle(color: tokens.textSecondary),
                 ),
               ],
@@ -118,7 +122,7 @@ class _TelegramSettingsScreenState
             controller: _tokenController,
             obscureText: true,
             decoration: InputDecoration(
-              labelText: 'Bot Token (from @BotFather)',
+              labelText: 'Bot Token（来自 @BotFather）',
               hintText: '123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ',
               filled: true,
               fillColor: tokens.glassColor,
@@ -135,9 +139,9 @@ class _TelegramSettingsScreenState
             controller: _chatIdController,
             keyboardType: TextInputType.number,
             decoration: InputDecoration(
-              labelText: 'Allowed Chat ID (optional filter)',
-              hintText: 'e.g. 987654321',
-              helperText: 'Leave blank to allow any chat, or restrict to your Telegram ID.',
+              labelText: '授权 Chat ID（可选过滤）',
+              hintText: '例如：987654321',
+              helperText: '留空则允许所有会话，或填写您的 Telegram ID 进行限制。',
               helperMaxLines: 2,
               filled: true,
               fillColor: tokens.glassColor,
@@ -178,14 +182,14 @@ class _TelegramSettingsScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Always-On 24/7 Relay',
+                        '24/7 常驻中继',
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Keep Telegram agent active in background when app is minimized (Foreground Service).',
+                        '应用最小化时通过前台服务在后台保持 Telegram 智能体在线。',
                         style: TextStyle(
                           fontSize: 11.5,
                           color: tokens.textSecondary,
@@ -223,7 +227,7 @@ class _TelegramSettingsScreenState
                     Icon(AppIcons.cpu, size: 14, color: tokens.accent),
                     const SizedBox(width: 6),
                     Text(
-                      'HOW TO USE & TEST',
+                      '使用与测试说明',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -235,10 +239,10 @@ class _TelegramSettingsScreenState
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '• Send /start or /id on Telegram to get your Chat ID.\n'
-                  '• Send /ping to check agent connectivity.\n'
-                  '• Send any question or coding task and PocketStrike processes it with your active AI provider.\n'
-                  '• For 24/7 reliability on Android, set Battery Usage for PocketStrike to "Unrestricted" in Android App Settings.',
+                  '• 在 Telegram 中发送 /start 或 /id 获取您的 Chat ID。\n'
+                  '• 发送 /ping 检测智能体连通性。\n'
+                  '• 发送任意问题或编程任务，PocketStrike 将使用当前激活的 AI 服务商处理。\n'
+                  '• 如需在 Android 上 24/7 稳定后台运行，请在系统应用设置中将 PocketStrike 的电池用量设为“无限制”。',
                   style: TextStyle(
                     fontSize: 11,
                     height: 1.45,
@@ -252,7 +256,7 @@ class _TelegramSettingsScreenState
 
           if (state.lastError != null) ...[
             Text(
-              'Error: ${state.lastError}',
+              '错误：${state.lastError}',
               style: const TextStyle(color: Colors.redAccent),
             ),
             const SizedBox(height: 14),
@@ -273,14 +277,14 @@ class _TelegramSettingsScreenState
                         borderRadius: BorderRadius.circular(tokens.radiusSm),
                       ),
                     ),
-                    child: const Text('Disconnect'),
+                    child: const Text('断开连接'),
                   ),
                 ),
               if (state.status != TelegramBridgeStatus.disabled)
                 const SizedBox(width: 12),
               Expanded(
                 child: GlassButton(
-                  label: 'Save & Start Bridge',
+                  label: '保存并启动桥接',
                   icon: AppIcons.send,
                   onPressed: _save,
                 ),

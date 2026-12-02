@@ -149,7 +149,7 @@ class _ProviderEditScreenState extends ConsumerState<ProviderEditScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                'Could not fetch remote models: ${e.toString().split("\n").first}'),
+                '无法获取远程模型列表：${e.toString().split("\n").first}'),
             backgroundColor: Colors.orangeAccent,
           ),
         );
@@ -187,14 +187,14 @@ class _ProviderEditScreenState extends ConsumerState<ProviderEditScreen> {
                   Icon(AppIcons.sparkles, color: tokens.accent, size: 20),
                   const SizedBox(width: 8),
                   Text(
-                    'Available Models (${models.length})',
+                    '可用模型（${models.length}）',
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ],
               ),
               const SizedBox(height: 6),
               Text(
-                'Tap any model to select it, or type your custom model name directly.',
+                '点击任意模型即可选中，或直接输入自定义模型名称。',
                 style: TextStyle(fontSize: 12, color: tokens.textSecondary),
               ),
               const SizedBox(height: 12),
@@ -281,7 +281,7 @@ class _ProviderEditScreenState extends ConsumerState<ProviderEditScreen> {
       setState(() {
         _testSuccess = error == null;
         _testResult =
-            error ?? 'Connection successful! Provider is ready to chat.';
+            error ?? '连接成功！服务商已就绪，可以开始对话。';
       });
     } catch (e) {
       setState(() {
@@ -319,7 +319,7 @@ class _ProviderEditScreenState extends ConsumerState<ProviderEditScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          isEditing ? 'Edit Provider' : 'Add AI Provider',
+          isEditing ? '编辑服务商' : '添加 AI 服务商',
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -330,7 +330,7 @@ class _ProviderEditScreenState extends ConsumerState<ProviderEditScreen> {
           DropdownButtonFormField<ProviderType>(
             initialValue: _selectedType,
             decoration: InputDecoration(
-              labelText: 'Provider Type',
+              labelText: '服务商类型',
               filled: true,
               fillColor: tokens.glassColor,
               border: OutlineInputBorder(
@@ -364,7 +364,7 @@ class _ProviderEditScreenState extends ConsumerState<ProviderEditScreen> {
           TextField(
             controller: _nameController,
             decoration: InputDecoration(
-              labelText: 'Display Name',
+              labelText: '显示名称',
               filled: true,
               fillColor: tokens.glassColor,
               border: OutlineInputBorder(
@@ -381,9 +381,9 @@ class _ProviderEditScreenState extends ConsumerState<ProviderEditScreen> {
             obscureText: true,
             decoration: InputDecoration(
               labelText: _selectedType.keyOptional
-                  ? 'API Key (optional for ${_selectedType.displayName})'
-                  : 'API Key (stored securely)',
-              hintText: isEditing ? '••••••••••••••••' : 'Enter API Key',
+                  ? 'API 密钥（${_selectedType.displayName} 可选）'
+                  : 'API 密钥（安全存储）',
+              hintText: isEditing ? '••••••••••••••••' : '输入 API 密钥',
               filled: true,
               fillColor: tokens.glassColor,
               border: OutlineInputBorder(
@@ -398,7 +398,7 @@ class _ProviderEditScreenState extends ConsumerState<ProviderEditScreen> {
           TextField(
             controller: _urlController,
             decoration: InputDecoration(
-              labelText: 'Base URL',
+              labelText: '接口地址（Base URL）',
               hintText: _selectedType.defaultBaseUrl,
               filled: true,
               fillColor: tokens.glassColor,
@@ -418,8 +418,8 @@ class _ProviderEditScreenState extends ConsumerState<ProviderEditScreen> {
                 child: TextField(
                   controller: _modelController,
                   decoration: InputDecoration(
-                    labelText: 'Model Name / ID',
-                    hintText: 'e.g. gpt-4o, opencode-zen',
+                    labelText: '模型名称 / ID',
+                    hintText: '例如：gpt-4o、opencode-zen',
                     filled: true,
                     fillColor: tokens.glassColor,
                     border: OutlineInputBorder(
@@ -440,7 +440,7 @@ class _ProviderEditScreenState extends ConsumerState<ProviderEditScreen> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : Icon(AppIcons.sparkles, size: 16, color: tokens.accent),
-                  label: Text(_fetchingModels ? 'Fetching...' : 'Fetch'),
+                  label: Text(_fetchingModels ? '获取中…' : '获取模型'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: tokens.accent,
                     side: BorderSide(
@@ -457,7 +457,7 @@ class _ProviderEditScreenState extends ConsumerState<ProviderEditScreen> {
           const SizedBox(height: 14),
 
           SwitchListTile(
-            title: const Text('Make Default Provider'),
+            title: const Text('设为默认服务商'),
             value: _makeDefault,
             onChanged: (val) => setState(() => _makeDefault = val),
           ),
@@ -496,7 +496,7 @@ class _ProviderEditScreenState extends ConsumerState<ProviderEditScreen> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : Icon(AppIcons.zap, size: 16, color: tokens.accent),
-                  label: Text(_testing ? 'Testing...' : 'Test Connection'),
+                  label: Text(_testing ? '测试中…' : '测试连接'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: tokens.accent,
                     padding: const EdgeInsets.symmetric(vertical: 14),
@@ -512,7 +512,7 @@ class _ProviderEditScreenState extends ConsumerState<ProviderEditScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: GlassButton(
-                  label: 'Save Provider',
+                  label: '保存服务商',
                   icon: AppIcons.save,
                   onPressed: _save,
                 ),

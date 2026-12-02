@@ -69,8 +69,8 @@ class _ImagePreviewDialogState extends ConsumerState<ImagePreviewDialog> {
             Expanded(
               child: Text(
                 success
-                    ? 'Saved to Gallery in Pictures/PocketStrike'
-                    : 'Failed to save image to gallery',
+                    ? '已保存到手机相册 Pictures/PocketStrike'
+                    : '保存图片到相册失败',
                 style: const TextStyle(fontSize: 13, color: Colors.white),
               ),
             ),
@@ -109,7 +109,7 @@ class _ImagePreviewDialogState extends ConsumerState<ImagePreviewDialog> {
             const Icon(AppIcons.trash, color: Colors.redAccent, size: 20),
             const SizedBox(width: 10),
             Text(
-              'Delete from App?',
+              '从应用内删除？',
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -119,7 +119,7 @@ class _ImagePreviewDialogState extends ConsumerState<ImagePreviewDialog> {
           ],
         ),
         content: Text(
-          'Delete this image from the app gallery? Any copy you saved to your phone\'s Gallery will remain safe on your device storage.',
+          '确定从应用图库中删除这张图片吗？此前已保存到手机相册中的副本仍会保留在设备存储中。',
           style: TextStyle(
             fontSize: 13,
             color: theme.colorScheme.onSurface.withValues(alpha: 0.75),
@@ -129,7 +129,7 @@ class _ImagePreviewDialogState extends ConsumerState<ImagePreviewDialog> {
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
             child: Text(
-              'Cancel',
+              '取消',
               style: TextStyle(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -144,7 +144,7 @@ class _ImagePreviewDialogState extends ConsumerState<ImagePreviewDialog> {
               ),
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Delete'),
+            child: const Text('删除'),
           ),
         ],
       ),
@@ -161,7 +161,7 @@ class _ImagePreviewDialogState extends ConsumerState<ImagePreviewDialog> {
           const SnackBar(
             behavior: SnackBarBehavior.floating,
             backgroundColor: Color(0xFF1E2430),
-            content: Text('Image deleted successfully'),
+            content: Text('图片已成功删除'),
           ),
         );
       }
@@ -199,7 +199,7 @@ class _ImagePreviewDialogState extends ConsumerState<ImagePreviewDialog> {
                     )
                   : const Center(
                       child: Text(
-                        'Image file no longer available on storage.',
+                        '图片文件在存储中已不可用。',
                         style: TextStyle(color: Colors.white54),
                       ),
                     ),
@@ -295,7 +295,7 @@ class _ImagePreviewDialogState extends ConsumerState<ImagePreviewDialog> {
                       // Save to Gallery
                       _ActionButton(
                         icon: Icons.download_rounded,
-                        label: 'Save',
+                        label: '保存',
                         color: tokens.accent,
                         isLoading: _isSaving,
                         onTap: _handleSave,
@@ -305,7 +305,7 @@ class _ImagePreviewDialogState extends ConsumerState<ImagePreviewDialog> {
                       // Share
                       _ActionButton(
                         icon: Icons.share_rounded,
-                        label: 'Share',
+                        label: '分享',
                         color: const Color(0xFF38BDF8),
                         isLoading: _isSharing,
                         onTap: _handleShare,
@@ -315,7 +315,7 @@ class _ImagePreviewDialogState extends ConsumerState<ImagePreviewDialog> {
                       // Delete
                       _ActionButton(
                         icon: AppIcons.trash,
-                        label: 'Delete',
+                        label: '删除',
                         color: Colors.redAccent,
                         onTap: _handleDelete,
                       ),

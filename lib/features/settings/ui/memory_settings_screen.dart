@@ -37,7 +37,7 @@ class _MemorySettingsScreenState extends ConsumerState<MemorySettingsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Memory & Context',
+          '记忆与上下文',
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -59,14 +59,13 @@ class _MemorySettingsScreenState extends ConsumerState<MemorySettingsScreen> {
                     Icon(AppIcons.brain,
                         color: tokens.accent, size: 20),
                     const SizedBox(width: 8),
-                    Text('Agent Memory & Recall',
+                    Text('智能体记忆与召回',
                         style: Theme.of(context).textTheme.titleMedium),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Short-term memory controls how many previous message turns are sent '
-                  'in the context window. Long-term memory enables local keyword/vector recall.',
+                  '短期记忆控制每次发送至上下文窗口的历史消息轮数；长期记忆支持本地关键词与向量检索召回。',
                   style: TextStyle(color: tokens.textSecondary),
                 ),
               ],
@@ -75,7 +74,7 @@ class _MemorySettingsScreenState extends ConsumerState<MemorySettingsScreen> {
           const SizedBox(height: 16),
 
           Text(
-            'CONTEXT WINDOW TURNS ($_contextWindowSize messages)',
+            '上下文窗口轮数（$_contextWindowSize 条消息）',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8,
@@ -96,9 +95,9 @@ class _MemorySettingsScreenState extends ConsumerState<MemorySettingsScreen> {
           const SizedBox(height: 14),
 
           SwitchListTile(
-            title: const Text('Enable Long-Term RAG Memory Store'),
+            title: const Text('启用长期 RAG 记忆库'),
             subtitle: const Text(
-                'Uses local indexing to recall relevant past facts across sessions'),
+                '使用本地索引在跨会话中召回相关的历史事实'),
             value: _enableRAG,
             activeThumbColor: tokens.accent,
             onChanged: (val) {

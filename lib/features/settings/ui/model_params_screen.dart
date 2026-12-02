@@ -49,7 +49,7 @@ class _ModelParamsScreenState extends ConsumerState<ModelParamsScreen> {
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Generation parameters saved!')),
+        const SnackBar(content: Text('生成参数已保存！')),
       );
     }
   }
@@ -61,7 +61,7 @@ class _ModelParamsScreenState extends ConsumerState<ModelParamsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Model & Parameters',
+          '模型与参数',
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -70,8 +70,8 @@ class _ModelParamsScreenState extends ConsumerState<ModelParamsScreen> {
         children: [
           // Temperature Slider
           _SliderTile(
-            title: 'Temperature (${_temperature.toStringAsFixed(2)})',
-            subtitle: 'Controls randomness. Higher = creative, Lower = precise.',
+            title: 'Temperature（${_temperature.toStringAsFixed(2)}）',
+            subtitle: '控制生成随机性：数值越高越有创意，越低越严谨精确。',
             value: _temperature,
             min: 0.0,
             max: 2.0,
@@ -81,8 +81,8 @@ class _ModelParamsScreenState extends ConsumerState<ModelParamsScreen> {
 
           // Top P Slider
           _SliderTile(
-            title: 'Top P Nucleus (${_topP.toStringAsFixed(2)})',
-            subtitle: 'Alternative to temperature sampling.',
+            title: 'Top P 核采样（${_topP.toStringAsFixed(2)}）',
+            subtitle: '另一种采样策略，控制候选词累计概率阈值。',
             value: _topP,
             min: 0.0,
             max: 1.0,
@@ -92,8 +92,8 @@ class _ModelParamsScreenState extends ConsumerState<ModelParamsScreen> {
 
           // Max Tokens Slider
           _SliderTile(
-            title: 'Max Tokens ($_maxTokens)',
-            subtitle: 'Maximum token count to generate in a single turn.',
+            title: '最大 Token 数（$_maxTokens）',
+            subtitle: '单轮回复允许生成的最大 Token 数量。',
             value: _maxTokens.toDouble(),
             min: 256,
             max: 16384,
@@ -103,8 +103,8 @@ class _ModelParamsScreenState extends ConsumerState<ModelParamsScreen> {
 
           // Frequency Penalty
           _SliderTile(
-            title: 'Frequency Penalty (${_freqPenalty.toStringAsFixed(2)})',
-            subtitle: 'Decreases likelihood of repeating exact words.',
+            title: '频率惩罚（${_freqPenalty.toStringAsFixed(2)}）',
+            subtitle: '降低模型重复使用相同字词的概率。',
             value: _freqPenalty,
             min: -2.0,
             max: 2.0,
@@ -114,8 +114,8 @@ class _ModelParamsScreenState extends ConsumerState<ModelParamsScreen> {
 
           // Presence Penalty
           _SliderTile(
-            title: 'Presence Penalty (${_presencePenalty.toStringAsFixed(2)})',
-            subtitle: 'Increases likelihood of introducing new topics.',
+            title: '存在惩罚（${_presencePenalty.toStringAsFixed(2)}）',
+            subtitle: '提高模型引入新话题与新内容的倾向。',
             value: _presencePenalty,
             min: -2.0,
             max: 2.0,
@@ -129,8 +129,8 @@ class _ModelParamsScreenState extends ConsumerState<ModelParamsScreen> {
             controller: _systemPromptController,
             maxLines: 4,
             decoration: InputDecoration(
-              labelText: 'Global System Prompt (optional)',
-              hintText: 'Default global instructions prepended to all chats...',
+              labelText: '全局系统提示词（可选）',
+              hintText: '将自动附加到所有新对话开头的默认全局指令…',
               filled: true,
               fillColor: tokens.glassColor,
               border: OutlineInputBorder(
@@ -142,7 +142,7 @@ class _ModelParamsScreenState extends ConsumerState<ModelParamsScreen> {
           const SizedBox(height: 20),
 
           GlassButton(
-            label: 'Save Parameters',
+            label: '保存参数',
             expanded: true,
             onPressed: _save,
           ),

@@ -46,7 +46,7 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
             Icon(AppIcons.image, size: 20, color: tokens.accent),
             const SizedBox(width: 8),
             Text(
-              'AI Image Gallery',
+              'AI 图像图库',
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -58,7 +58,7 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
         actions: [
           // Grid Columns Toggle (2 or 3)
           IconButton(
-            tooltip: _crossAxisCount == 2 ? '3 Columns' : '2 Columns',
+            tooltip: _crossAxisCount == 2 ? '3 列视图' : '2 列视图',
             icon: Icon(
               _crossAxisCount == 2
                   ? Icons.grid_view_rounded
@@ -76,7 +76,7 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
 
           // Refresh button
           IconButton(
-            tooltip: 'Refresh Gallery',
+            tooltip: '刷新图库',
             icon: Icon(
               Icons.refresh_rounded,
               size: 20,
@@ -96,9 +96,9 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
         error: (err, _) => Center(
           child: EmptyState(
             icon: Icons.error_outline_rounded,
-            title: 'Failed to load gallery',
+            title: '加载图库失败',
             message: err.toString(),
-            actionLabel: 'Retry',
+            actionLabel: '重试',
             onAction: () =>
                 ref.read(galleryControllerProvider.notifier).loadImages(),
           ),
@@ -107,10 +107,10 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
           if (images.isEmpty) {
             return EmptyState(
               icon: AppIcons.image,
-              title: 'No AI Images Yet',
+              title: '暂无 AI 图像',
               message:
-                  'Images generated in chat with /image or the FLUX Diffusion engine will appear here automatically.',
-              actionLabel: '🎨 Create New Image',
+                  '在对话中使用 /image 或 FLUX 扩散引擎生成的图像将自动显示在这里。',
+              actionLabel: '🎨 生成新图像',
               onAction: () {
                 context.go(AppRoutes.chat);
               },

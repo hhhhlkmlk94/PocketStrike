@@ -19,7 +19,7 @@ class ProvidersSettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'AI Providers',
+          'AI 服务商',
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -34,19 +34,19 @@ class ProvidersSettingsScreen extends ConsumerWidget {
                         size: 48, color: tokens.textSecondary),
                     const SizedBox(height: 16),
                     Text(
-                      'No AI Providers Configured',
+                      '尚未配置 AI 服务商',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Add an OpenAI, Anthropic Claude, Gemini, Groq, OpenRouter, '
-                      'or Ollama provider key to start chatting.',
+                      '添加 OpenAI、Anthropic Claude、Gemini、Groq、OpenRouter '
+                      '或 Ollama 服务商密钥即可开始对话。',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: tokens.textSecondary),
                     ),
                     const SizedBox(height: 24),
                     GlassButton(
-                      label: 'Add AI Provider',
+                      label: '添加 AI 服务商',
                       icon: AppIcons.plus,
                       onPressed: () => context.push(AppRoutes.settingsProviderEdit),
                     ),
@@ -92,7 +92,7 @@ class ProvidersSettingsScreen extends ConsumerWidget {
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(
-                                  'DEFAULT',
+                                  '默认',
                                   style: TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold,
@@ -104,7 +104,7 @@ class ProvidersSettingsScreen extends ConsumerWidget {
                           ],
                         ),
                         subtitle: Text(
-                          'Model: ${config.defaultModel.isEmpty ? "Provider default" : config.defaultModel}',
+                          '模型：${config.defaultModel.isEmpty ? "服务商默认" : config.defaultModel}',
                           style: TextStyle(color: tokens.textSecondary),
                         ),
                         trailing: PopupMenuButton<String>(
@@ -124,14 +124,14 @@ class ProvidersSettingsScreen extends ConsumerWidget {
                           },
                           itemBuilder: (context) => [
                             const PopupMenuItem(
-                                value: 'edit', child: Text('Edit')),
+                                value: 'edit', child: Text('编辑')),
                             if (!config.isDefault)
                               const PopupMenuItem(
                                   value: 'make_default',
-                                  child: Text('Make Default')),
+                                  child: Text('设为默认')),
                             const PopupMenuItem(
                               value: 'delete',
-                              child: Text('Delete',
+                              child: Text('删除',
                                   style: TextStyle(color: Colors.redAccent)),
                             ),
                           ],
@@ -143,7 +143,7 @@ class ProvidersSettingsScreen extends ConsumerWidget {
                   ),
                 const SizedBox(height: 12),
                 GlassButton(
-                  label: 'Add Another Provider',
+                  label: '添加其他服务商',
                   icon: AppIcons.plus,
                   expanded: true,
                   onPressed: () => context.push(AppRoutes.settingsProviderEdit),

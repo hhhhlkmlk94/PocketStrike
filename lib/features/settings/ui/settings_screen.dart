@@ -27,7 +27,7 @@ class SettingsScreen extends ConsumerWidget {
         );
         if (!fallbackLaunched && context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Could not open $urlString')),
+            SnackBar(content: Text('无法打开 $urlString')),
           );
         }
       }
@@ -37,7 +37,7 @@ class SettingsScreen extends ConsumerWidget {
       } catch (err) {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error opening link: $err')),
+            SnackBar(content: Text('打开链接出错：$err')),
           );
         }
       }
@@ -49,7 +49,7 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Settings',
+          '设置',
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -59,102 +59,102 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         children: [
-          const _SectionHeader(title: 'AI & ENGINE'),
+          const _SectionHeader(title: 'AI 与引擎'),
           _SettingsTile(
             icon: AppIcons.download,
-            title: 'Local & Offline Models',
-            subtitle: 'Import GGUF LLMs, image models & load to RAM',
+            title: '本地与离线模型',
+            subtitle: '导入 GGUF 大模型、图像模型并加载到内存',
             onTap: () => context.push(AppRoutes.settingsLocalModels),
           ),
           _SettingsTile(
             icon: AppIcons.cpu,
-            title: 'AI Providers',
-            subtitle: 'OpenAI, Claude, Gemini, Groq, Ollama keys',
+            title: 'AI 服务商',
+            subtitle: '配置 OpenAI、Claude、Gemini、Groq、Ollama 密钥',
             onTap: () => context.push(AppRoutes.settingsProviders),
           ),
           _SettingsTile(
             icon: AppIcons.brain,
-            title: 'System Personas',
-            subtitle: 'General, Coding, Research & custom AI personas',
+            title: '系统角色设定',
+            subtitle: '通用、编程、研究及自定义 AI 角色',
             onTap: () => PersonasSheet.show(context),
           ),
           _SettingsTile(
             icon: AppIcons.sparkles,
-            title: 'Hermes Self-Evolving Agent',
-            subtitle: 'USER.md, MEMORY.md, SOUL.md & adaptive persona',
+            title: 'Hermes 自进化智能体',
+            subtitle: 'USER.md、MEMORY.md、SOUL.md 与自适应人格',
             onTap: () => context.push(AppRoutes.settingsHermes),
           ),
           _SettingsTile(
             icon: AppIcons.sliders,
-            title: 'Model & Parameters',
-            subtitle: 'Temperature, top_p, max tokens, system prompt',
+            title: '模型与参数',
+            subtitle: 'Temperature、top_p、最大 Token 数、系统提示词',
             onTap: () => context.push(AppRoutes.settingsModels),
           ),
           _SettingsTile(
             icon: AppIcons.plug,
-            title: 'MCP Servers',
-            subtitle: 'Model Context Protocol servers & safety rules',
+            title: 'MCP 服务器',
+            subtitle: 'Model Context Protocol 服务器与安全策略',
             onTap: () => context.push(AppRoutes.settingsMcp),
           ),
           _SettingsTile(
             icon: AppIcons.wrench,
-            title: 'Agent Tools & Capabilities',
-            subtitle: 'Filesystem, web search, calculator, code sandbox',
+            title: '智能体工具与能力',
+            subtitle: '文件系统、网页搜索、计算器、代码沙盒',
             onTap: () => context.push('/settings/tools'),
           ),
 
           const SizedBox(height: 12),
-          const _SectionHeader(title: 'INTEGRATIONS & STORAGE'),
+          const _SectionHeader(title: '集成与存储'),
           _SettingsTile(
             icon: AppIcons.send,
-            title: 'Telegram Bridge',
-            subtitle: 'Bot token & allowed Chat ID relay',
+            title: 'Telegram 桥接',
+            subtitle: 'Bot Token 与授权 Chat ID 中继',
             onTap: () => context.push('/settings/telegram'),
           ),
           _SettingsTile(
             icon: AppIcons.folder,
-            title: 'Storage & Permissions',
-            subtitle: 'SAF root folders & safety confirmation policy',
+            title: '存储与权限',
+            subtitle: 'SAF 根目录与安全确认策略',
             onTap: () => context.push('/settings/storage'),
           ),
           _SettingsTile(
             icon: AppIcons.brain,
-            title: 'Memory & Context',
-            subtitle: 'Context window turns size & local RAG store',
+            title: '记忆与上下文',
+            subtitle: '上下文窗口轮数与本地 RAG 记忆库',
             onTap: () => context.push('/settings/memory'),
           ),
           _SettingsTile(
             icon: AppIcons.sparkles,
-            title: 'Scheduled Tasks & Cron Jobs',
-            subtitle: 'Active reminders, recurring cron tasks & background automation',
+            title: '定时任务与 Cron 作业',
+            subtitle: '活动提醒、周期性 Cron 任务与后台自动化',
             onTap: () => context.push(AppRoutes.settingsTasks),
           ),
 
           const SizedBox(height: 12),
-          const _SectionHeader(title: 'PREFERENCES & SYSTEM'),
+          const _SectionHeader(title: '偏好与系统'),
           // Single-line 3-button Theme Selector (Dark / Light / System)
           const _ThemeModeRow(),
           const SizedBox(height: 2),
 
           _SettingsTile(
             icon: AppIcons.phoneInHand,
-            title: 'Data & About',
-            subtitle: 'Built by Mohd Abuzar · Export chat history or wipe data',
+            title: '数据与关于',
+            subtitle: '由 Mohd Abuzar 构建 · 导出聊天记录或清除数据',
             onTap: () => context.push('/settings/about'),
           ),
 
           const SizedBox(height: 12),
-          const _SectionHeader(title: 'COMMUNITY & DEVELOPER'),
+          const _SectionHeader(title: '社区与开发者'),
           _SettingsTile(
             customLeading: const _YouTubeLogo(),
-            title: 'Thevoidkernel youtube',
+            title: 'Thevoidkernel YouTube',
             subtitle: 'https://www.youtube.com/@thevoidkernel',
             onTap: () =>
                 _openUrl(context, 'https://www.youtube.com/@thevoidkernel'),
           ),
           _SettingsTile(
             customLeading: const _GitHubLogo(),
-            title: 'Built by Mohd Abuzar',
+            title: '开发者 Mohd Abuzar',
             subtitle: 'https://github.com/AbuZar-Ansarii',
             onTap: () =>
                 _openUrl(context, 'https://github.com/AbuZar-Ansarii'),
@@ -188,7 +188,7 @@ class _ThemeModeRow extends ConsumerWidget {
           _buildThemeBtn(
             context,
             ref,
-            label: 'Dark',
+            label: '深色',
             icon: AppIcons.moon,
             mode: ThemeMode.dark,
             currentMode: currentMode,
@@ -197,7 +197,7 @@ class _ThemeModeRow extends ConsumerWidget {
           _buildThemeBtn(
             context,
             ref,
-            label: 'Light',
+            label: '浅色',
             icon: AppIcons.sun,
             mode: ThemeMode.light,
             currentMode: currentMode,
@@ -206,7 +206,7 @@ class _ThemeModeRow extends ConsumerWidget {
           _buildThemeBtn(
             context,
             ref,
-            label: 'System',
+            label: '跟随系统',
             icon: AppIcons.smartphone,
             mode: ThemeMode.system,
             currentMode: currentMode,

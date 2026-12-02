@@ -43,8 +43,8 @@ Let me know if you need anything else!
     await tester.pumpAndSettle();
 
     // Check that TABLE badge / header is found
-    expect(find.textContaining('TABLE (3 rows · 4 cols)'), findsOneWidget);
-    expect(find.text('Swipe'), findsOneWidget);
+    expect(find.textContaining('表格（3 行 · 4 列）'), findsOneWidget);
+    expect(find.text('滑动'), findsOneWidget);
 
     // Check that repository names are rendered cleanly
     expect(find.text('the void kernel'), findsOneWidget);

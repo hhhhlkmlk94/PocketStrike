@@ -24,7 +24,7 @@ class McpToggleMenu extends ConsumerWidget {
     final enabledSet = conversation?.enabledMcpServerIds ?? const <String>{};
 
     return PopupMenuButton<String>(
-      tooltip: 'Toggle MCP servers',
+      tooltip: '切换 MCP 服务器',
       icon: Icon(AppIcons.plug, color: tokens.accent),
       onSelected: (serverId) async {
         final next = Set<String>.from(enabledSet);
@@ -41,7 +41,7 @@ class McpToggleMenu extends ConsumerWidget {
         PopupMenuItem<String>(
           enabled: false,
           child: Text(
-            'ACTIVE MCP SERVERS',
+            '已启用的 MCP 服务器',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8,

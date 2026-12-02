@@ -65,7 +65,7 @@ class _PersonaEditDialogState extends ConsumerState<PersonaEditDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(widget.persona == null ? 'New Persona' : 'Edit Persona'),
+      title: Text(widget.persona == null ? '新建角色' : '编辑角色'),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -78,7 +78,7 @@ class _PersonaEditDialogState extends ConsumerState<PersonaEditDialog> {
                     controller: _iconController,
                     textAlign: TextAlign.center,
                     decoration: const InputDecoration(
-                      labelText: 'Icon',
+                      labelText: '图标',
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -88,8 +88,8 @@ class _PersonaEditDialogState extends ConsumerState<PersonaEditDialog> {
                   child: TextField(
                     controller: _nameController,
                     decoration: const InputDecoration(
-                      labelText: 'Persona Name',
-                      hintText: 'e.g. Python Expert',
+                      labelText: '角色名称',
+                      hintText: '例如：Python 专家',
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -102,8 +102,8 @@ class _PersonaEditDialogState extends ConsumerState<PersonaEditDialog> {
               minLines: 3,
               maxLines: 6,
               decoration: const InputDecoration(
-                labelText: 'System Prompt Instructions',
-                hintText: 'You are an expert Python engineer...',
+                labelText: '系统提示词指令',
+                hintText: '你是一位经验丰富的 Python 工程师...',
                 border: OutlineInputBorder(),
               ),
             ),
@@ -113,11 +113,11 @@ class _PersonaEditDialogState extends ConsumerState<PersonaEditDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: const Text('取消'),
         ),
         FilledButton.icon(
           icon: const Icon(AppIcons.save, size: 16),
-          label: const Text('Save'),
+          label: const Text('保存'),
           onPressed: _save,
         ),
       ],

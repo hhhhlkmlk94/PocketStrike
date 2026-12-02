@@ -1,0 +1,205 @@
+name: Build PocketStrike zh-cn ARM64 APK
+
+on:
+  push:
+    branches:
+      - zh-cn
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-arm64:
+    name: Analyze, Test & Build arm64-v8a APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Cache pub dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('**/pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pub-
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Verify signing secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Missing required secret: $v"
+              exit 1
+            fi
+          done
+          echo "$KEYSTORE_BASE64" | tr -d '\r\n' | base64 --decode > /tmp/check.jks
+          keytool -list -keystore /tmp/check.jks -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          rm -f /tmp/check.jks
+          echo "Signing secrets verified for alias: $KEY_ALIAS"
+
+      - name: Install Flutter dependencies
+        run: |
+          flutter --version
+          flutter pub get
+
+      - name: Run Flutter analyzer
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Run Flutter tests
+        run: flutter test
+
+      - name: Prepare Android signing & Gradle environment
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | tr -d '\r\n' | base64 --decode > android/app/release.keystore
+          cat > android/key.properties <<EOF
+          storePassword=${KEYSTORE_PASSWORD}
+          keyPassword=${KEY_PASSWORD}
+          keyAlias=${KEY_ALIAS}
+          storeFile=release.keystore
+          EOF
+
+          # Tune Gradle JVM heap for 7GB ubuntu-latest runner
+          sed -i 's/-Xmx8G -XX:MaxMetaspaceSize=4G/-Xmx3072m -XX:MaxMetaspaceSize=768m/' android/gradle.properties
+          cat android/gradle.properties
+
+          # Accept Android SDK licenses
+          SDKMANAGER=$(find "$ANDROID_HOME" -name "sdkmanager" 2>/dev/null | head -n 1 || true)
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses >/dev/null || true
+          fi
+
+          # Patch third-party pub plugin AGP 9 proguard-android.txt references if present
+          grep -rl 'proguard-android\.txt' ~/.pub-cache/hosted 2>/dev/null | while read -r f; do
+            echo "Patching $f"
+            sed -i 's/proguard-android\.txt/proguard-android-optimize.txt/g' "$f"
+          done
+
+      - name: Compute release version metadata
+        id: meta
+        run: |
+          PUB_VER=$(grep -E '^version:' pubspec.yaml | head -n1 | sed -E 's/^version:\s*([^+ ]+).*/\1/')
+          GIT_SHA=$(git rev-parse --short HEAD)
+          TAG="v${PUB_VER}-zh-cn-${GIT_SHA}"
+          APK_NAME="PocketStrike-zh-cn-v${PUB_VER}-arm64-v8a.apk"
+          echo "version=$PUB_VER" >> "$GITHUB_OUTPUT"
+          echo "sha=$GIT_SHA" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "apk_name=$APK_NAME" >> "$GITHUB_OUTPUT"
+          echo "Version: $PUB_VER | SHA: $GIT_SHA | Tag: $TAG | APK: $APK_NAME"
+
+      - name: Build arm64-v8a Release APK
+        run: |
+          flutter build apk \
+            --release \
+            --no-tree-shake-icons \
+            --split-per-abi \
+            --target-platform android-arm64 \
+            --android-skip-build-dependency-validation
+
+      - name: Cleanup signing secrets from workspace
+        if: always()
+        run: rm -f android/app/release.keystore android/key.properties
+
+      - name: Verify APK ABI and apksigner signature
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          APK_SRC="build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
+          if [ ! -f "$APK_SRC" ]; then
+            echo "::error::Expected APK not found at $APK_SRC"
+            find build/app/outputs -maxdepth 4 -type f || true
+            exit 1
+          fi
+
+          mkdir -p dist
+          APK_OUT="dist/${{ steps.meta.outputs.apk_name }}"
+          cp "$APK_SRC" "$APK_OUT"
+
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name "apksigner" | sort -V | tail -n 1)
+          if [ -z "$APKSIGNER" ]; then
+            echo "::error::apksigner not found"
+            exit 1
+          fi
+
+          "$APKSIGNER" verify --verbose --print-certs "$APK_OUT"
+
+          APK_SHA256=$("$APKSIGNER" verify --print-certs "$APK_OUT" | grep -E "Signer #1 certificate SHA-256 digest:" | awk '{print $NF}' | tr '[:upper:]' '[:lower:]')
+          echo "$KEYSTORE_BASE64" | tr -d '\r\n' | base64 --decode > /tmp/verify.jks
+          KS_SHA256=$(keytool -list -v -keystore /tmp/verify.jks -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" | grep -E "SHA256:" | head -n1 | awk '{print $2}' | tr -d ':' | tr '[:upper:]' '[:lower:]')
+          rm -f /tmp/verify.jks
+
+          echo "APK cert SHA-256:      $APK_SHA256"
+          echo "Keystore cert SHA-256: $KS_SHA256"
+          if [ -z "$APK_SHA256" ] || [ "$APK_SHA256" != "$KS_SHA256" ]; then
+            echo "::error::Certificate SHA-256 mismatch"
+            exit 1
+          fi
+
+          echo "Checking native libraries in APK..."
+          unzip -l "$APK_OUT" | grep -E "lib/.*\.so" || true
+          if ! unzip -l "$APK_OUT" | grep -q "lib/arm64-v8a/"; then
+            echo "::error::Expected arm64-v8a native libraries missing"
+            exit 1
+          fi
+          if unzip -l "$APK_OUT" | grep -qE "lib/(armeabi-v7a|x86|x86_64)/"; then
+            echo "::error::Unexpected non-arm64 ABI native libraries found"
+            exit 1
+          fi
+
+          sha256sum "$APK_OUT" > "${APK_OUT}.sha256"
+          cat "${APK_OUT}.sha256"
+          ls -lh "$APK_OUT"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.apk_name }}
+          path: |
+            dist/*.apk
+            dist/*.sha256
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          APK_OUT="dist/${{ steps.meta.outputs.apk_name }}"
+          SHA_FILE="${APK_OUT}.sha256"
+
+          gh release create "$TAG" "$APK_OUT" "$SHA_FILE" \
+            --title "PocketStrike v${{ steps.meta.outputs.version }} 简体中文版 (arm64-v8a)" \
+            --notes "PocketStrike 简体中文定制构建版本：
+          - 架构：仅 \`arm64-v8a\` Release APK
+          - 签名：已使用通用签名证书签名并通过 \`apksigner\` 校验
+          - 质量门禁：已通过 \`flutter analyze\` 与 \`flutter test\`
+          - Commit：\`${{ steps.meta.outputs.sha }}\`" \
+            --latest

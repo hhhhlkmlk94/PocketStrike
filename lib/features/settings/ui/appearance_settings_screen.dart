@@ -16,7 +16,7 @@ class AppearanceSettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Appearance',
+          '外观',
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -24,7 +24,7 @@ class AppearanceSettingsScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            'THEME MODE',
+            '主题模式',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8,
@@ -33,8 +33,8 @@ class AppearanceSettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           _ThemeTile(
-            title: 'Dark Mode (Default)',
-            subtitle: 'Pure OLED black (#000000), crisp white glass & accents',
+            title: '深色模式（默认）',
+            subtitle: '纯黑 OLED（#000000），搭配锐利白色玻璃质感',
             icon: AppIcons.moon,
             selected: mode == ThemeMode.dark,
             onTap: () => ref
@@ -42,8 +42,8 @@ class AppearanceSettingsScreen extends ConsumerWidget {
                 .setMode(ThemeMode.dark),
           ),
           _ThemeTile(
-            title: 'Light Mode',
-            subtitle: 'Soft white base (#FAFAFC), vibrant blue accent',
+            title: '浅色模式',
+            subtitle: '柔和浅白底色（#FAFAFC），搭配亮蓝点缀',
             icon: AppIcons.sun,
             selected: mode == ThemeMode.light,
             onTap: () => ref
@@ -51,8 +51,8 @@ class AppearanceSettingsScreen extends ConsumerWidget {
                 .setMode(ThemeMode.light),
           ),
           _ThemeTile(
-            title: 'System Default',
-            subtitle: 'Follow your device system theme settings',
+            title: '跟随系统',
+            subtitle: '自动跟随设备系统主题设置',
             icon: AppIcons.smartphone,
             selected: mode == ThemeMode.system,
             onTap: () => ref

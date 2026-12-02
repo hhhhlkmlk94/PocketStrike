@@ -43,20 +43,20 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Local & Offline Models',
+          '本地与离线模型',
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
         actions: [
           IconButton(
             icon: const Icon(AppIcons.plus, size: 20),
-            tooltip: 'Import GGUF / Model',
+            tooltip: '导入 GGUF / 模型',
             onPressed: () async {
               HapticFeedback.lightImpact();
               final imported = await notifier.importModelFromFile();
               if (imported != null && context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Imported "${imported.name}" successfully!'),
+                    content: Text('已成功导入“${imported.name}”！'),
                   ),
                 );
               }
@@ -78,7 +78,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                     Icon(AppIcons.cpu, size: 18, color: tokens.accent),
                     const SizedBox(width: 8),
                     Text(
-                      'DEVICE RAM ALLOCATION',
+                      '设备内存分配',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -114,8 +114,8 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                 const SizedBox(height: 8),
                 Text(
                   state.models.any((m) => m.isLoadedInRam)
-                      ? '⚡ Active models are loaded into RAM for zero-latency, 100% private execution.'
-                      : '⚪ No models currently loaded in RAM. Tap "Load into RAM" on any model below.',
+                      ? '⚡ 活动模型已加载至内存，可实现零延迟、100% 隐私本地运行。'
+                      : '⚪ 当前没有模型加载至内存。请点击下方任意模型的“加载到内存”。',
                   style: TextStyle(
                     fontSize: 11,
                     color: tokens.textSecondary,
@@ -130,7 +130,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
           OutlinedButton.icon(
             icon: Icon(AppIcons.upload, size: 16, color: tokens.accent),
             label: const Text(
-              'Import .GGUF / Model from Storage',
+              '从存储导入 .GGUF / 模型',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
             ),
             style: OutlinedButton.styleFrom(
@@ -151,7 +151,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
               if (imported != null && context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Imported "${imported.name}" successfully!'),
+                    content: Text('已成功导入“${imported.name}”！'),
                   ),
                 );
               }
@@ -173,28 +173,28 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                 children: [
                   _buildFilterTab(
                     index: 0,
-                    label: 'All (${state.models.length})',
+                    label: '全部 (${state.models.length})',
                     icon: AppIcons.layers,
                     tokens: tokens,
                   ),
                   const SizedBox(width: 4),
                   _buildFilterTab(
                     index: 1,
-                    label: '🔥 Uncensored (${uncensoredModels.length})',
+                    label: '🔥 无审查 (${uncensoredModels.length})',
                     icon: AppIcons.zap,
                     tokens: tokens,
                   ),
                   const SizedBox(width: 4),
                   _buildFilterTab(
                     index: 2,
-                    label: '💬 Standard (${standardChatModels.length})',
+                    label: '💬 标准 (${standardChatModels.length})',
                     icon: AppIcons.messageSquare,
                     tokens: tokens,
                   ),
                   const SizedBox(width: 4),
                   _buildFilterTab(
                     index: 3,
-                    label: '🎨 Image (${imageModels.length})',
+                    label: '🎨 图像 (${imageModels.length})',
                     icon: AppIcons.image,
                     tokens: tokens,
                   ),
@@ -207,16 +207,16 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
           // 4. 🔥 Uncensored Models Section
           if (_selectedFilterIndex == 0 || _selectedFilterIndex == 1) ...[
             _buildSectionHeader(
-              title: '🔥 UNCENSORED & ABLITERATED SLMS (${uncensoredModels.length})',
-              subtitle: 'Zero alignment refusals & abliterated weights for unrestricted edge tasks.',
+              title: '🔥 无审查与去对齐精简模型 (${uncensoredModels.length})',
+              subtitle: '无对齐拒答限制与去消融权重，适合自由本地边缘任务。',
               icon: AppIcons.zap,
               color: Colors.deepOrangeAccent,
               tokens: tokens,
             ),
             if (uncensoredModels.isEmpty)
               _buildEmptyCategoryCard(
-                title: 'No Uncensored Models Found',
-                subtitle: 'Download or import abliterated / heretic GGUFs for unrestricted local generation.',
+                title: '未找到无审查模型',
+                subtitle: '下载或导入去对齐 / Heretic GGUF 模型以启用无限制本地生成。',
                 icon: AppIcons.zap,
                 tokens: tokens,
               )
@@ -228,16 +228,16 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
           // 5. 💬 Standard Chat Models Section
           if (_selectedFilterIndex == 0 || _selectedFilterIndex == 2) ...[
             _buildSectionHeader(
-              title: '💬 STANDARD CHAT & REASONING (${standardChatModels.length})',
-              subtitle: 'GGUF LLM models for offline intelligence, text generation & agents.',
+              title: '💬 标准对话与推理模型 (${standardChatModels.length})',
+              subtitle: '用于离线智能对话、文本生成与智能体任务的 GGUF 大语言模型。',
               icon: AppIcons.messageSquare,
               color: tokens.accent,
               tokens: tokens,
             ),
             if (standardChatModels.isEmpty)
               _buildEmptyCategoryCard(
-                title: 'No Standard Chat Models Found',
-                subtitle: 'Import .gguf files (e.g. Qwen, Llama, DeepSeek) to chat 100% offline.',
+                title: '未找到标准对话模型',
+                subtitle: '导入 .gguf 文件（如 Qwen、Llama、DeepSeek）即可 100% 离线对话。',
                 icon: AppIcons.cpu,
                 tokens: tokens,
               )
@@ -249,16 +249,16 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
           // 6. 🎨 Image Models Section
           if (_selectedFilterIndex == 0 || _selectedFilterIndex == 3) ...[
             _buildSectionHeader(
-              title: '🎨 IMAGE & DIFFUSION MODELS (${imageModels.length})',
-              subtitle: 'Neural diffusion models for generating images & visual artwork.',
+              title: '🎨 图像与扩散生成模型 (${imageModels.length})',
+              subtitle: '用于在设备端生成图像与视觉艺术作品的神经扩散模型。',
               icon: AppIcons.image,
               color: Colors.purpleAccent,
               tokens: tokens,
             ),
             if (imageModels.isEmpty)
               _buildEmptyCategoryCard(
-                title: 'No Image Models Found',
-                subtitle: 'Import .safetensors or diffusion checkpoints for on-device image generation.',
+                title: '未找到图像模型',
+                subtitle: '导入 .safetensors 或扩散模型权重以在本地生成图像。',
                 icon: AppIcons.image,
                 tokens: tokens,
               )
@@ -280,7 +280,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                     Icon(AppIcons.info, size: 16, color: tokens.accent),
                     const SizedBox(width: 6),
                     Text(
-                      'HOW TO DOWNLOAD GGUF MODELS',
+                      '如何获取 GGUF 模型',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -292,12 +292,12 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '1. Download any quantized GGUF or image model from Hugging Face:\n'
+                  '1. 从 Hugging Face 下载任意量化 GGUF 或图像模型：\n'
                   '   • Llama-3.2-3B-Instruct.Q4_K_M.gguf\n'
                   '   • DeepSeek-R1-Distill-Qwen-1.5B.Q4_K_M.gguf\n'
-                  '   • SD-Turbo-Image-Gen.gguf (for image generation)\n'
-                  '2. Tap "Import .GGUF / Model from Storage" above.\n'
-                  '3. Set model role (Chat LLM or Image Gen), tap "Load into RAM", and enjoy 100% offline generation!',
+                  '   • SD-Turbo-Image-Gen.gguf（用于图像生成）\n'
+                  '2. 点击上方的“从存储导入 .GGUF / 模型”。\n'
+                  '3. 设置模型角色（对话 LLM 或图像生成），点击“加载到内存”即可畅享 100% 离线生成！',
                   style: TextStyle(
                     fontSize: 11.5,
                     height: 1.45,
@@ -505,7 +505,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                         children: [
                           if (model.isUncensored)
                             _buildTag(
-                              '🔥 UNCENSORED',
+                              '🔥 无审查',
                               tokens,
                               color: Colors.deepOrangeAccent,
                               bgColor: Colors.deepOrangeAccent
@@ -514,8 +514,8 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                           else
                             _buildTag(
                               model.type == LocalModelType.imageModel
-                                  ? '🎨 IMAGE'
-                                  : '💬 CHAT LLM',
+                                  ? '🎨 图像'
+                                  : '💬 对话 LLM',
                               tokens,
                             ),
                           _buildTag(model.quantization, tokens),
@@ -579,12 +579,12 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                       const SizedBox(width: 5),
                       Text(
                         model.isLoadedInRam
-                            ? 'In RAM (${model.formattedRamUsage})'
+                            ? '内存中 (${model.formattedRamUsage})'
                             : isDownloading
-                                ? 'Downloading ${(downloadProgress * 100).toStringAsFixed(0)}%'
+                                ? '下载中 ${(downloadProgress * 100).toStringAsFixed(0)}%'
                                 : isDownloaded
-                                    ? '✓ Downloaded'
-                                    : 'Cloud Preset',
+                                    ? '✓ 已下载'
+                                    : '云端预设',
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
@@ -631,7 +631,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    downloadStatus ?? 'Downloading weights to Downloads folder…',
+                    downloadStatus ?? '正在下载模型权重至下载目录…',
                     style: TextStyle(
                       fontSize: 10.5,
                       color: tokens.accent,
@@ -644,7 +644,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                       notifier.cancelDownload(model.id);
                     },
                     child: Text(
-                      'Cancel',
+                      '取消',
                       style: TextStyle(
                         fontSize: 11,
                         color: Colors.redAccent.shade100,
@@ -665,7 +665,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                 child: OutlinedButton.icon(
                   icon: Icon(AppIcons.download, size: 14, color: tokens.accent),
                   label: Text(
-                    '⬇ Download Model to Storage (${model.formattedSize})',
+                    '⬇ 下载模型到本地存储 (${model.formattedSize})',
                     style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.bold,
@@ -719,10 +719,10 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                               ),
                         label: Text(
                           state.loadingModelId == model.id
-                              ? 'Loading RAM…'
+                              ? '正在加载内存…'
                               : (model.isLoadedInRam
-                                  ? 'Unload from RAM'
-                                  : 'Load into RAM'),
+                                  ? '从内存卸载'
+                                  : '加载到内存'),
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
@@ -754,7 +754,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                                   if (mounted) {
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
-                                        content: Text('ℹ️ ${model.name} unloaded from RAM.'),
+                                        content: Text('ℹ️ ${model.name} 已从内存卸载。'),
                                         duration: const Duration(seconds: 2),
                                       ),
                                     );
@@ -766,7 +766,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                                     if (err == null) {
                                       ScaffoldMessenger.of(context).showSnackBar(
                                         SnackBar(
-                                          content: Text('✅ ${model.name} loaded into RAM! Ready to use.'),
+                                          content: Text('✅ ${model.name} 已加载到内存，可立即使用。'),
                                           backgroundColor: const Color(0xFF10B981),
                                           duration: const Duration(seconds: 2),
                                         ),
@@ -816,7 +816,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                         notifier.setActiveModel(model.id);
                       },
                       child: Text(
-                        isActive ? 'Active' : 'Select',
+                        isActive ? '当前使用' : '选择',
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
@@ -874,7 +874,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
               Row(
                 children: [
                   Text(
-                    'Model Role:',
+                    '模型角色：',
                     style: TextStyle(
                       fontSize: 11.5,
                       color: tokens.textSecondary,
@@ -885,18 +885,18 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                     segments: const [
                       ButtonSegment(
                         value: LocalModelType.chatGguf,
-                        label: Text('Chat', style: TextStyle(fontSize: 10)),
+                        label: Text('对话', style: TextStyle(fontSize: 10)),
                         icon: Icon(AppIcons.messageSquare, size: 11),
                       ),
                       ButtonSegment(
                         value: LocalModelType.uncensoredGguf,
                         label:
-                            Text('Uncensored', style: TextStyle(fontSize: 10)),
+                            Text('无审查', style: TextStyle(fontSize: 10)),
                         icon: Icon(AppIcons.zap, size: 11),
                       ),
                       ButtonSegment(
                         value: LocalModelType.imageModel,
-                        label: Text('Image', style: TextStyle(fontSize: 10)),
+                        label: Text('图像', style: TextStyle(fontSize: 10)),
                         icon: Icon(AppIcons.image, size: 11),
                       ),
                     ],
@@ -917,7 +917,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                 Row(
                   children: [
                     Text(
-                      'Context Window: ${model.contextSize} tokens',
+                      '上下文窗口：${model.contextSize} tokens',
                       style: TextStyle(
                         fontSize: 11.5,
                         color: tokens.textSecondary,
@@ -949,7 +949,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                 Row(
                   children: [
                     Text(
-                      'CPU Threads: ${model.threads}',
+                      'CPU 线程数：${model.threads}',
                       style: TextStyle(
                         fontSize: 11.5,
                         color: tokens.textSecondary,
@@ -962,10 +962,10 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                       dropdownColor: Theme.of(context).colorScheme.surface,
                       underline: const SizedBox.shrink(),
                       items: const [
-                        DropdownMenuItem(value: 2, child: Text('2 threads')),
-                        DropdownMenuItem(value: 4, child: Text('4 threads')),
-                        DropdownMenuItem(value: 6, child: Text('6 threads')),
-                        DropdownMenuItem(value: 8, child: Text('8 threads')),
+                        DropdownMenuItem(value: 2, child: Text('2 线程')),
+                        DropdownMenuItem(value: 4, child: Text('4 线程')),
+                        DropdownMenuItem(value: 6, child: Text('6 线程')),
+                        DropdownMenuItem(value: 8, child: Text('8 线程')),
                       ],
                       onChanged: (val) {
                         if (val != null) {
@@ -982,7 +982,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                 Row(
                   children: [
                     Text(
-                      'GPU Layers: ${model.gpuLayers}',
+                      'GPU 层数：${model.gpuLayers}',
                       style: TextStyle(
                         fontSize: 11.5,
                         color: tokens.textSecondary,
@@ -995,11 +995,11 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                       dropdownColor: Theme.of(context).colorScheme.surface,
                       underline: const SizedBox.shrink(),
                       items: const [
-                        DropdownMenuItem(value: 0, child: Text('CPU (0)')),
-                        DropdownMenuItem(value: 8, child: Text('8 Layers')),
-                        DropdownMenuItem(value: 16, child: Text('16 Layers')),
-                        DropdownMenuItem(value: 24, child: Text('24 Layers')),
-                        DropdownMenuItem(value: 32, child: Text('32 Layers')),
+                        DropdownMenuItem(value: 0, child: Text('仅 CPU (0)')),
+                        DropdownMenuItem(value: 8, child: Text('8 层')),
+                        DropdownMenuItem(value: 16, child: Text('16 层')),
+                        DropdownMenuItem(value: 24, child: Text('24 层')),
+                        DropdownMenuItem(value: 32, child: Text('32 层')),
                       ],
                       onChanged: (val) {
                         if (val != null) {
@@ -1019,7 +1019,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                 Row(
                   children: [
                     Text(
-                      'Diffusion Steps: ${model.steps}',
+                      '扩散步数：${model.steps}',
                       style: TextStyle(
                         fontSize: 11.5,
                         color: tokens.textSecondary,
@@ -1032,10 +1032,10 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                       dropdownColor: Theme.of(context).colorScheme.surface,
                       underline: const SizedBox.shrink(),
                       items: const [
-                        DropdownMenuItem(value: 10, child: Text('10 (Fast)')),
-                        DropdownMenuItem(value: 20, child: Text('20 (Balanced)')),
-                        DropdownMenuItem(value: 30, child: Text('30 (High)')),
-                        DropdownMenuItem(value: 50, child: Text('50 (Ultra)')),
+                        DropdownMenuItem(value: 10, child: Text('10（快速）')),
+                        DropdownMenuItem(value: 20, child: Text('20（均衡）')),
+                        DropdownMenuItem(value: 30, child: Text('30（高清）')),
+                        DropdownMenuItem(value: 50, child: Text('50（极致）')),
                       ],
                       onChanged: (val) {
                         if (val != null) {
@@ -1052,7 +1052,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                 Row(
                   children: [
                     Text(
-                      'Aspect Ratio:',
+                      '宽高比：',
                       style: TextStyle(
                         fontSize: 11.5,
                         color: tokens.textSecondary,
@@ -1065,9 +1065,9 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                       dropdownColor: Theme.of(context).colorScheme.surface,
                       underline: const SizedBox.shrink(),
                       items: const [
-                        DropdownMenuItem(value: '1:1', child: Text('1:1 Square')),
-                        DropdownMenuItem(value: '16:9', child: Text('16:9 Landscape')),
-                        DropdownMenuItem(value: '9:16', child: Text('9:16 Portrait')),
+                        DropdownMenuItem(value: '1:1', child: Text('1:1 正方形')),
+                        DropdownMenuItem(value: '16:9', child: Text('16:9 横屏')),
+                        DropdownMenuItem(value: '9:16', child: Text('9:16 竖屏')),
                       ],
                       onChanged: (val) {
                         if (val != null) {
@@ -1084,7 +1084,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                 Row(
                   children: [
                     Text(
-                      'Sampler: ${model.sampler}',
+                      '采样器：${model.sampler}',
                       style: TextStyle(
                         fontSize: 11.5,
                         color: tokens.textSecondary,
@@ -1123,7 +1123,7 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                   icon: Icon(AppIcons.trash,
                       size: 13, color: Colors.redAccent),
                   label: const Text(
-                    'Remove Model',
+                    '移除模型',
                     style: TextStyle(
                       fontSize: 11,
                       color: Colors.redAccent,

@@ -32,9 +32,9 @@ extension ConfirmationPolicyX on ConfirmationPolicy {
       };
 
   String get label => switch (this) {
-        ConfirmationPolicy.alwaysAsk => 'Always ask',
-        ConfirmationPolicy.destructiveOnly => 'Ask for risky actions only',
-        ConfirmationPolicy.autonomous => 'Autonomous (no confirmations)',
+        ConfirmationPolicy.alwaysAsk => '每次都询问确认',
+        ConfirmationPolicy.destructiveOnly => '仅在高风险操作时询问',
+        ConfirmationPolicy.autonomous => '完全自主（无需确认）',
       };
 
   static ConfirmationPolicy fromId(String? id) => switch (id) {

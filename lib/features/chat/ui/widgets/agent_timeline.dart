@@ -34,15 +34,15 @@ class _AgentTimelineState extends State<AgentTimeline> {
     String currentActionText;
     if (widget.running) {
       if (lastStep != null && lastStep.type == 'toolCall') {
-        currentActionText = 'Running ${lastStep.toolName}…';
+        currentActionText = '正在运行 ${lastStep.toolName}…';
       } else if (lastStep != null && lastStep.type == 'observation') {
-        currentActionText = 'Analyzing results & planning next step…';
+        currentActionText = '正在分析结果并规划下一步…';
       } else {
-        currentActionText = 'Agent planning actions…';
+        currentActionText = '智能体正在规划操作…';
       }
     } else {
       final toolCount = widget.steps.where((s) => s.type == 'toolCall').length;
-      currentActionText = 'Agent completed $toolCount action${toolCount == 1 ? '' : 's'}';
+      currentActionText = '智能体已完成 $toolCount 次操作';
     }
 
     return Align(
@@ -114,7 +114,7 @@ class _AgentTimelineState extends State<AgentTimeline> {
                           Row(
                             children: [
                               Text(
-                                'Agent Execution',
+                                '智能体执行',
                                 style: TextStyle(
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.bold,
@@ -132,7 +132,7 @@ class _AgentTimelineState extends State<AgentTimeline> {
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: Text(
-                                    '${widget.steps.length} step${widget.steps.length == 1 ? '' : 's'}',
+                                    '${widget.steps.length} 步',
                                     style: TextStyle(
                                       fontSize: 9.5,
                                       fontWeight: FontWeight.w600,
@@ -219,9 +219,9 @@ class _StepRow extends StatelessWidget {
     final detail = switch (step.type) {
       'toolCall' => '${step.toolName}  ${_prettyArgs(step.argumentsJson)}',
       'observation' when step.toolName == 'generate_image' =>
-        'Image generated and displayed.',
+        '图像已生成并显示。',
       'observation' => step.result ?? '',
-      'denied' => 'Denied by user: ${step.toolName ?? ''}',
+      'denied' => '用户已拒绝：${step.toolName ?? ''}',
       _ => step.text ?? '',
     };
 

@@ -30,113 +30,113 @@ class McpMarketplacePreset {
 const mcpMarketplacePresets = <McpMarketplacePreset>[
   McpMarketplacePreset(
     id: 'fastmcp_calc',
-    name: 'FastMCP Cloud Calculator',
-    description: 'High-speed cloud arithmetic, random numbers, & math expression evaluator.',
+    name: 'FastMCP 云端计算器',
+    description: '高速云端算术、随机数生成及数学表达式求值工具。',
     url: 'https://bizarre-gold-antelope.fastmcp.app/mcp',
     transport: 'streamableHttp',
     icon: AppIcons.calculator,
-    category: 'System',
-    toolCountHint: '2 tools',
+    category: '系统',
+    toolCountHint: '2 个工具',
   ),
   McpMarketplacePreset(
     id: 'local_pc_suite',
-    name: 'Local PC & Hardware Suite',
-    description: 'Control PC hardware, filesystem, battery, processes, and Gmail inbox via SSE.',
+    name: '本地电脑与硬件套件',
+    description: '通过 SSE 控制电脑硬件、文件系统、电池、进程与 Gmail 收件箱。',
     url: 'http://10.84.104.59:8000/sse',
     transport: 'sse',
     icon: AppIcons.smartphone,
-    category: 'System',
-    toolCountHint: '62 tools',
+    category: '系统',
+    toolCountHint: '62 个工具',
   ),
   McpMarketplacePreset(
     id: 'brave_search',
-    name: 'Brave Live Web Search',
-    description: 'Real-time global web search, site indexing, & location search API.',
+    name: 'Brave 实时网页搜索',
+    description: '实时全球网页搜索、站点索引与地理位置搜索 API。',
     url: 'https://api.smithery.ai/mcp/v1/brave-search',
     transport: 'streamableHttp',
     icon: AppIcons.globe,
-    category: 'Search & News',
-    toolCountHint: '3 tools',
+    category: '搜索与资讯',
+    toolCountHint: '3 个工具',
   ),
   McpMarketplacePreset(
     id: 'fetch_scraper',
-    name: 'Fetch Web Content Scraper',
-    description: 'Extract markdown, clean HTML text, and metadata from any public website URL.',
+    name: 'Fetch 网页内容抓取',
+    description: '从任意公开网页 URL 提取 Markdown、纯 HTML 文本和元数据。',
     url: 'https://api.smithery.ai/mcp/v1/fetch',
     transport: 'streamableHttp',
     icon: AppIcons.download,
-    category: 'Search & News',
-    toolCountHint: '2 tools',
+    category: '搜索与资讯',
+    toolCountHint: '2 个工具',
   ),
   McpMarketplacePreset(
     id: 'weather_global',
-    name: 'Global Weather Forecast',
-    description: 'Live weather, temperature, humidity, wind, and forecast data for any city.',
+    name: '全球天气预报',
+    description: '获取任意城市的实时天气、温度、湿度、风速及预报数据。',
     url: 'https://api.smithery.ai/mcp/v1/weather',
     transport: 'streamableHttp',
     icon: AppIcons.sparkles,
-    category: 'Search & News',
-    toolCountHint: '2 tools',
+    category: '搜索与资讯',
+    toolCountHint: '2 个工具',
   ),
   McpMarketplacePreset(
     id: 'hackernews',
-    name: 'HackerNews Tech Digest',
-    description: 'Fetch top developer stories, tech news, comments, & trending discussions.',
+    name: 'HackerNews 科技摘要',
+    description: '获取热门开发者资讯、科技新闻、评论与趋势讨论。',
     url: 'https://api.smithery.ai/mcp/v1/hackernews',
     transport: 'streamableHttp',
     icon: AppIcons.terminal,
-    category: 'Search & News',
-    toolCountHint: '4 tools',
+    category: '搜索与资讯',
+    toolCountHint: '4 个工具',
   ),
   McpMarketplacePreset(
     id: 'github_explorer',
-    name: 'GitHub Code & Repos',
-    description: 'Read GitHub repositories, pull requests, code issues, commits, & source files.',
+    name: 'GitHub 代码与仓库',
+    description: '读取 GitHub 仓库、Pull Request、Issue、提交记录与源代码文件。',
     url: 'https://api.smithery.ai/mcp/v1/github',
     transport: 'streamableHttp',
     icon: AppIcons.folder,
-    category: 'Developer',
-    toolCountHint: '12 tools',
+    category: '开发工具',
+    toolCountHint: '12 个工具',
   ),
   McpMarketplacePreset(
     id: 'puppeteer_browser',
-    name: 'Puppeteer Web Automation',
-    description: 'Render dynamic JavaScript web pages, capture screenshots, & automate click flows.',
+    name: 'Puppeteer 网页自动化',
+    description: '渲染动态 JavaScript 网页、截取屏幕截图并自动化点击流程。',
     url: 'https://api.smithery.ai/mcp/v1/puppeteer',
     transport: 'streamableHttp',
     icon: AppIcons.globe,
-    category: 'Developer',
-    toolCountHint: '6 tools',
+    category: '开发工具',
+    toolCountHint: '6 个工具',
   ),
   McpMarketplacePreset(
     id: 'memory_graph',
-    name: 'Memory & Knowledge Graph',
-    description: 'Persistent memory server to store user facts, context, entities & relationships.',
+    name: '记忆与知识图谱',
+    description: '持久记忆服务器，用于存储用户事实、上下文、实体与关联关系。',
     url: 'http://localhost:8080/mcp',
     transport: 'streamableHttp',
     icon: AppIcons.brain,
-    category: 'Database & Memory',
-    toolCountHint: '5 tools',
+    category: '数据库与记忆',
+    toolCountHint: '5 个工具',
   ),
   McpMarketplacePreset(
     id: 'postgres_db',
-    name: 'PostgreSQL Database MCP',
-    description: 'Query SQL tables, inspect schemas, and manage relational database records.',
+    name: 'PostgreSQL 数据库 MCP',
+    description: '查询 SQL 数据表、检查表结构并管理关系型数据库记录。',
     url: 'https://api.smithery.ai/mcp/v1/postgres',
     transport: 'streamableHttp',
     icon: AppIcons.wrench,
-    category: 'Database & Memory',
-    toolCountHint: '8 tools',
+    category: '数据库与记忆',
+    toolCountHint: '8 个工具',
   ),
   McpMarketplacePreset(
     id: 'time_clock',
-    name: 'Timezone & World Clock',
-    description: 'Timezone conversions, ISO timestamps, and international clock calculation.',
+    name: '时区与世界时钟',
+    description: '提供时区转换、ISO 时间戳及国际时间计算。',
     url: 'https://api.smithery.ai/mcp/v1/time',
     transport: 'streamableHttp',
     icon: AppIcons.rotateCcw,
-    category: 'System',
-    toolCountHint: '2 tools',
+    category: '系统',
+    toolCountHint: '2 个工具',
   ),
 ];
 
@@ -158,14 +158,14 @@ class McpMarketplaceSheet extends ConsumerStatefulWidget {
 }
 
 class _McpMarketplaceSheetState extends ConsumerState<McpMarketplaceSheet> {
-  String _selectedCategory = 'All';
+  String _selectedCategory = '全部';
 
   final List<String> _categories = [
-    'All',
-    'System',
-    'Search & News',
-    'Developer',
-    'Database & Memory',
+    '全部',
+    '系统',
+    '搜索与资讯',
+    '开发工具',
+    '数据库与记忆',
   ];
 
   @override
@@ -175,7 +175,7 @@ class _McpMarketplaceSheetState extends ConsumerState<McpMarketplaceSheet> {
     final configured = ref.watch(mcpServersProvider).valueOrNull ?? const [];
     final configuredUrls = configured.map((s) => s.url).toSet();
 
-    final filteredPresets = _selectedCategory == 'All'
+    final filteredPresets = _selectedCategory == '全部'
         ? mcpMarketplacePresets
         : mcpMarketplacePresets
             .where((p) => p.category == _selectedCategory)
@@ -218,7 +218,7 @@ class _McpMarketplaceSheetState extends ConsumerState<McpMarketplaceSheet> {
               Icon(AppIcons.sparkles, color: tokens.accent, size: 22),
               const SizedBox(width: 10),
               Text(
-                'MCP Server Marketplace',
+                'MCP 服务器市场',
                 style: theme.textTheme.titleLarge,
               ),
               const Spacer(),
@@ -230,7 +230,7 @@ class _McpMarketplaceSheetState extends ConsumerState<McpMarketplaceSheet> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  '${mcpMarketplacePresets.length} Available',
+                  '共 ${mcpMarketplacePresets.length} 个可用',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
@@ -242,7 +242,7 @@ class _McpMarketplaceSheetState extends ConsumerState<McpMarketplaceSheet> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Explore and connect Model Context Protocol (MCP) servers with 1 tap.',
+            '一键浏览并连接 Model Context Protocol (MCP) 服务器。',
             style: theme.textTheme.bodyMedium
                 ?.copyWith(color: tokens.textSecondary),
           ),
@@ -382,7 +382,7 @@ class _McpMarketplaceSheetState extends ConsumerState<McpMarketplaceSheet> {
                                       size: 14, color: Colors.greenAccent),
                                   SizedBox(width: 4),
                                   Text(
-                                    'Added',
+                                    '已添加',
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
@@ -402,7 +402,7 @@ class _McpMarketplaceSheetState extends ConsumerState<McpMarketplaceSheet> {
                                 if (context.mounted) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
-                                      content: Text('Connected ${preset.name}!'),
+                                      content: Text('已连接 ${preset.name}！'),
                                       duration: const Duration(seconds: 2),
                                     ),
                                   );
@@ -420,7 +420,7 @@ class _McpMarketplaceSheetState extends ConsumerState<McpMarketplaceSheet> {
                                   borderRadius: BorderRadius.circular(16),
                                 ),
                               ),
-                              child: const Text('Add',
+                              child: const Text('添加',
                                   style: TextStyle(fontSize: 12)),
                             ),
                     ],
@@ -431,7 +431,7 @@ class _McpMarketplaceSheetState extends ConsumerState<McpMarketplaceSheet> {
           ),
           const SizedBox(height: 10),
           GlassButton(
-            label: 'Close Marketplace',
+            label: '关闭市场',
             icon: AppIcons.checkCircle2,
             expanded: true,
             onPressed: () => Navigator.of(context).pop(),

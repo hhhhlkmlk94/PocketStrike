@@ -62,7 +62,7 @@ class _StorageSettingsScreenState
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Storage & Permissions',
+          '存储与权限',
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -85,14 +85,13 @@ class _StorageSettingsScreenState
                     Icon(AppIcons.shieldCheck,
                         color: tokens.accent, size: 20),
                     const SizedBox(width: 8),
-                    Text('Storage Access Framework (SAF)',
+                    Text('存储访问框架（SAF）',
                         style: Theme.of(context).textTheme.titleMedium),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'The PocketStrike agent can only read, write, or list files inside '
-                  'explicitly permitted root folders. Full device storage is never accessed.',
+                  'PocketStrike 智能体仅可读写或列出您明确授权的根目录内文件，绝不会访问设备完整存储空间。',
                   style: TextStyle(color: tokens.textSecondary),
                 ),
               ],
@@ -101,7 +100,7 @@ class _StorageSettingsScreenState
           const SizedBox(height: 16),
 
           Text(
-            'CONFIRMATION SAFETY LEVEL',
+            '安全确认策略',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8,
@@ -135,7 +134,7 @@ class _StorageSettingsScreenState
           const SizedBox(height: 16),
 
           Text(
-            'ALLOWED ROOT FOLDERS (${_allowedFolders.length})',
+            '已授权的根目录（${_allowedFolders.length}）',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8,
@@ -148,7 +147,7 @@ class _StorageSettingsScreenState
             Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                'No external folders added. Default app sandbox will be used.',
+                '尚未添加外部文件夹，将默认使用应用沙盒目录。',
                 style: TextStyle(color: tokens.textSecondary),
               ),
             )
@@ -174,7 +173,7 @@ class _StorageSettingsScreenState
 
           const SizedBox(height: 12),
           GlassButton(
-            label: 'Add Allowed Root Folder',
+            label: '添加授权根目录',
             icon: AppIcons.folderPlus,
             expanded: true,
             onPressed: _pickFolder,

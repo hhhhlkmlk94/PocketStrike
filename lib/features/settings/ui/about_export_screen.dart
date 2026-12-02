@@ -46,7 +46,7 @@ class AboutExportScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-              'Exported ${conversations.length} conversations to clipboard (JSON)!'),
+              '已导出 ${conversations.length} 条会话记录到剪贴板（JSON）！'),
         ),
       );
     }
@@ -56,20 +56,19 @@ class AboutExportScreen extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Wipe All App Data?'),
+        title: const Text('清除全部应用数据？'),
         content: const Text(
-          'This will permanently delete all chat conversations, messages, '
-          'and local preferences. API keys in Keystore will remain intact.',
+          '此操作将永久删除所有聊天会话、消息和本地偏好设置。密钥库中的 API 密钥将予以保留。',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
+            child: const Text('取消'),
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Colors.redAccent),
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Wipe Everything'),
+            child: const Text('全部清除'),
           ),
         ],
       ),
@@ -82,7 +81,7 @@ class AboutExportScreen extends ConsumerWidget {
 
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('All chat history wiped cleanly.')),
+          const SnackBar(content: Text('所有聊天记录已清除。')),
         );
       }
     }
@@ -95,7 +94,7 @@ class AboutExportScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Data & About',
+          '数据与关于',
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -139,11 +138,11 @@ class AboutExportScreen extends ConsumerWidget {
                 Text('PocketStrike',
                     style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(height: 4),
-                Text('Version 1.0.0 (Build 1)',
+                Text('版本 1.0.0（Build 1）',
                     style: TextStyle(color: tokens.textSecondary)),
                 const SizedBox(height: 6),
                 Text(
-                  'Multi-Provider AI Agent Client with MCP & Storage Bridge',
+                  '支持多服务商、MCP 与存储桥接的 AI 智能体客户端',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: tokens.textSecondary, fontSize: 12),
                 ),
@@ -153,7 +152,7 @@ class AboutExportScreen extends ConsumerWidget {
           const SizedBox(height: 24),
 
           Text(
-            'DEVELOPER & LINKS',
+            '开发者与链接',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8,
@@ -200,7 +199,7 @@ class AboutExportScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Built by Mohd Abuzar',
+                            '由 Mohd Abuzar 构建',
                             style: Theme.of(context)
                                 .textTheme
                                 .titleMedium
@@ -211,7 +210,7 @@ class AboutExportScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'PocketStrike AI Assistant & Workstation',
+                            'PocketStrike AI 助手与工作站',
                             style: TextStyle(
                               fontSize: 11.5,
                               color: tokens.textSecondary,
@@ -252,7 +251,7 @@ class AboutExportScreen extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text(
-                                'GitHub Profile',
+                                'GitHub 主页',
                                 style: TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w600,
@@ -320,7 +319,7 @@ class AboutExportScreen extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text(
-                                'Thevoidkernel youtube',
+                                'Thevoidkernel YouTube',
                                 style: TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w600,
@@ -353,7 +352,7 @@ class AboutExportScreen extends ConsumerWidget {
           const SizedBox(height: 24),
 
           Text(
-            'DATA MANAGEMENT',
+            '数据管理',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.8,
@@ -363,7 +362,7 @@ class AboutExportScreen extends ConsumerWidget {
           const SizedBox(height: 10),
 
           GlassButton(
-            label: 'Export Chat History (JSON)',
+            label: '导出聊天记录（JSON）',
             icon: AppIcons.download,
             expanded: true,
             onPressed: () => _exportData(context, ref),
@@ -372,7 +371,7 @@ class AboutExportScreen extends ConsumerWidget {
 
           OutlinedButton.icon(
             icon: const Icon(AppIcons.trash2, color: Colors.redAccent),
-            label: const Text('Wipe All Local Data',
+            label: const Text('清除全部本地数据',
                 style: TextStyle(color: Colors.redAccent)),
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 14),
@@ -402,7 +401,7 @@ class AboutExportScreen extends ConsumerWidget {
         );
         if (!fallbackLaunched && context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Could not open $urlString')),
+            SnackBar(content: Text('无法打开 $urlString')),
           );
         }
       }
@@ -412,7 +411,7 @@ class AboutExportScreen extends ConsumerWidget {
       } catch (err) {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error opening link: $err')),
+            SnackBar(content: Text('打开链接出错：$err')),
           );
         }
       }

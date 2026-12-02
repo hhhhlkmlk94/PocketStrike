@@ -40,7 +40,7 @@ class CronTasksScreen extends ConsumerWidget {
                 children: [
                   Icon(AppIcons.sparkles, color: tokens.accent, size: 20),
                   const SizedBox(width: 8),
-                  Text('New Task / Cron Job',
+                  Text('新建定时任务 / Cron 作业',
                       style: Theme.of(context).textTheme.titleMedium),
                 ],
               ),
@@ -48,7 +48,7 @@ class CronTasksScreen extends ConsumerWidget {
               TextField(
                 controller: titleController,
                 decoration: InputDecoration(
-                  labelText: 'Task Title (e.g. Drink Water)',
+                  labelText: '任务标题（例如：喝水提醒）',
                   filled: true,
                   fillColor: tokens.glassColor,
                 ),
@@ -57,7 +57,7 @@ class CronTasksScreen extends ConsumerWidget {
               TextField(
                 controller: promptController,
                 decoration: InputDecoration(
-                  labelText: 'Prompt / Instruction (e.g. Remind me to drink water)',
+                  labelText: '提示词 / 指令（例如：提醒我喝水）',
                   filled: true,
                   fillColor: tokens.glassColor,
                 ),
@@ -65,7 +65,7 @@ class CronTasksScreen extends ConsumerWidget {
               const SizedBox(height: 14),
               Row(
                 children: [
-                  Text('Delay (${delayMinutes.toInt()} mins): '),
+                  Text('延迟（${delayMinutes.toInt()} 分钟）：'),
                   Expanded(
                     child: Slider(
                       value: delayMinutes,
@@ -79,14 +79,14 @@ class CronTasksScreen extends ConsumerWidget {
                 ],
               ),
               SwitchListTile(
-                title: const Text('Recurring Daily Cron Job'),
+                title: const Text('每日重复 Cron 任务'),
                 value: isRecurring,
                 activeThumbColor: tokens.accent,
                 onChanged: (val) => setSheetState(() => isRecurring = val),
               ),
               const SizedBox(height: 16),
               GlassButton(
-                label: 'Create Scheduled Task',
+                label: '创建定时任务',
                 icon: AppIcons.plus,
                 expanded: true,
                 onPressed: () async {
@@ -122,7 +122,7 @@ class CronTasksScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Scheduled Tasks & Cron Jobs',
+          '定时任务与 Cron 作业',
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -130,7 +130,7 @@ class CronTasksScreen extends ConsumerWidget {
         onPressed: () => _showAddTaskSheet(context, ref),
         backgroundColor: tokens.accent,
         icon: Icon(Icons.add, color: tokens.onAccent),
-        label: Text('Add Task', style: TextStyle(color: tokens.onAccent, fontWeight: FontWeight.bold)),
+        label: Text('添加任务', style: TextStyle(color: tokens.onAccent, fontWeight: FontWeight.bold)),
       ),
       body: tasks.isEmpty
           ? Center(
@@ -139,11 +139,11 @@ class CronTasksScreen extends ConsumerWidget {
                 children: [
                   Icon(Icons.alarm_off, size: 56, color: tokens.textSecondary),
                   const SizedBox(height: 14),
-                  Text('No Active Tasks or Reminders',
+                  Text('暂无活动任务或提醒',
                       style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 6),
                   Text(
-                    'Say "remind me to drink water in 1 hour"\nor tap + Add Task to create a schedule.',
+                    '对 AI 说“一小时后提醒我喝水”\n或点击“+ 添加任务”手动创建计划。',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: tokens.textSecondary),
                   ),
@@ -201,7 +201,7 @@ class CronTasksScreen extends ConsumerWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Next Run: ${task.nextRunAt.hour.toString().padLeft(2, "0")}:${task.nextRunAt.minute.toString().padLeft(2, "0")} (${task.type == CronTaskType.recurring ? "Recurring" : "One-Shot"})',
+                              '下次运行：${task.nextRunAt.hour.toString().padLeft(2, "0")}:${task.nextRunAt.minute.toString().padLeft(2, "0")}（${task.type == CronTaskType.recurring ? "周期" : "单次"}）',
                               style: TextStyle(
                                   fontSize: 11,
                                   color: tokens.accent,

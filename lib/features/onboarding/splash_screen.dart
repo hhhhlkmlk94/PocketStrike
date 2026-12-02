@@ -57,7 +57,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Your pocket AI agent',
+              '你的掌上 AI 智能体',
               style: Theme.of(context)
                   .textTheme
                   .bodyMedium

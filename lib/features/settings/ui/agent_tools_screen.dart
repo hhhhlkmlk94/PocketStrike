@@ -37,7 +37,7 @@ class _AgentToolsScreenState extends ConsumerState<AgentToolsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Agent Tools & Capabilities',
+          '智能体工具与能力',
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),
@@ -46,7 +46,7 @@ class _AgentToolsScreenState extends ConsumerState<AgentToolsScreen> {
         children: [
           _ToolSwitchTile(
             icon: AppIcons.folder,
-            title: 'File System Agent Tools',
+            title: '文件系统智能体工具',
             subtitle: 'list_files, read_file, write_file, create_folder, delete_file, search_files',
             value: _enableFilesystem,
             onChanged: (v) {
@@ -56,8 +56,8 @@ class _AgentToolsScreenState extends ConsumerState<AgentToolsScreen> {
           ),
           _ToolSwitchTile(
             icon: AppIcons.globe,
-            title: 'Web Search Tool',
-            subtitle: 'Queries web search endpoint for live information',
+            title: '网页搜索工具',
+            subtitle: '查询网页搜索接口以获取实时信息',
             value: _enableWebSearch,
             onChanged: (v) {
               setState(() => _enableWebSearch = v);
@@ -66,8 +66,8 @@ class _AgentToolsScreenState extends ConsumerState<AgentToolsScreen> {
           ),
           _ToolSwitchTile(
             icon: AppIcons.calculator,
-            title: 'Arithmetic Calculator',
-            subtitle: 'Evaluates basic mathematical expressions',
+            title: '算术计算器',
+            subtitle: '计算基础数学表达式',
             value: _enableCalculator,
             onChanged: (v) {
               setState(() => _enableCalculator = v);
@@ -76,8 +76,8 @@ class _AgentToolsScreenState extends ConsumerState<AgentToolsScreen> {
           ),
           _ToolSwitchTile(
             icon: AppIcons.code,
-            title: 'Code Execution Sandbox',
-            subtitle: 'Validates and evaluates safe code snippets',
+            title: '代码执行沙盒',
+            subtitle: '在安全环境中校验并执行代码片段',
             value: _enableCodeSandbox,
             onChanged: (v) {
               setState(() => _enableCodeSandbox = v);

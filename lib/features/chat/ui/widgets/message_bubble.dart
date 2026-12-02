@@ -157,7 +157,7 @@ class MessageBubble extends ConsumerWidget {
                                       size: 10, color: tokens.accent),
                                   const SizedBox(width: 4),
                                   Text(
-                                    '${toolCalls.length} tool${toolCalls.length == 1 ? '' : 's'}',
+                                    '${toolCalls.length} 个工具',
                                     style: TextStyle(
                                       fontSize: 10,
                                       fontWeight: FontWeight.bold,
@@ -224,14 +224,14 @@ class MessageBubble extends ConsumerWidget {
                 children: [
                   _ActionIcon(
                     icon: AppIcons.copy,
-                    tooltip: 'Copy',
+                    tooltip: '复制',
                     onTap: () {
                       Clipboard.setData(ClipboardData(text: message.content));
                     },
                   ),
                   _ActionIcon(
                     icon: AppIcons.edit,
-                    tooltip: 'Edit & resend',
+                    tooltip: '编辑并重发',
                     onTap: () => _editAndResend(context, ref),
                   ),
                 ],
@@ -248,7 +248,7 @@ class MessageBubble extends ConsumerWidget {
                     children: [
                       _ActionIcon(
                         icon: AppIcons.copy,
-                        tooltip: 'Copy',
+                        tooltip: '复制',
                         onTap: () {
                           Clipboard.setData(
                               ClipboardData(text: message.content));
@@ -257,7 +257,7 @@ class MessageBubble extends ConsumerWidget {
                       if (isLastAssistant && !isStreaming)
                         _ActionIcon(
                           icon: AppIcons.rotateCcw,
-                          tooltip: 'Regenerate',
+                          tooltip: '重新生成',
                           onTap: () => ref
                               .read(chatControllerProvider.notifier)
                               .regenerate(),
@@ -285,7 +285,7 @@ class MessageBubble extends ConsumerWidget {
     final newText = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Edit message'),
+        title: const Text('编辑消息'),
         content: TextField(
           controller: controller,
           maxLines: null,
@@ -295,11 +295,11 @@ class MessageBubble extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+            child: const Text('取消'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, controller.text),
-            child: const Text('Send'),
+            child: const Text('发送'),
           ),
         ],
       ),
@@ -359,7 +359,7 @@ class _MessageTopMenu extends ConsumerWidget {
               Clipboard.setData(ClipboardData(text: message.content));
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Message copied to clipboard'),
+                  content: Text('消息已复制到剪贴板'),
                   duration: Duration(seconds: 1),
                 ),
               );
@@ -379,7 +379,7 @@ class _MessageTopMenu extends ConsumerWidget {
                   Icon(AppIcons.wrench, size: 14, color: tokens.accent),
                   const SizedBox(width: 8),
                   Text(
-                    'Inspect Tools (${toolCalls.length})',
+                    '查看工具调用（${toolCalls.length}）',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -396,7 +396,7 @@ class _MessageTopMenu extends ConsumerWidget {
               children: [
                 Icon(AppIcons.copy, size: 14),
                 SizedBox(width: 8),
-                Text('Copy Response', style: TextStyle(fontSize: 12)),
+                Text('复制回复', style: TextStyle(fontSize: 12)),
               ],
             ),
           ),
@@ -408,7 +408,7 @@ class _MessageTopMenu extends ConsumerWidget {
                 children: [
                   Icon(AppIcons.rotateCcw, size: 14),
                   SizedBox(width: 8),
-                  Text('Regenerate', style: TextStyle(fontSize: 12)),
+                  Text('重新生成', style: TextStyle(fontSize: 12)),
                 ],
               ),
             ),
@@ -495,14 +495,14 @@ class _ToolInspectorSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Tool Execution Details',
+                      '工具执行详情',
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                       ),
                     ),
                     Text(
-                      '${toolCalls.length} tool${toolCalls.length == 1 ? '' : 's'} executed during this turn',
+                      '本轮共执行 ${toolCalls.length} 个工具',
                       style: TextStyle(
                         fontSize: 11.5,
                         color: tokens.textSecondary,
@@ -582,7 +582,7 @@ class _ToolInspectorSheet extends StatelessWidget {
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
-                              isError ? 'Error' : 'Executed',
+                              isError ? '错误' : '已执行',
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
@@ -603,7 +603,7 @@ class _ToolInspectorSheet extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'PARAMETERS',
+                              '参数',
                               style: TextStyle(
                                 fontSize: 9.5,
                                 fontWeight: FontWeight.bold,
@@ -618,7 +618,7 @@ class _ToolInspectorSheet extends StatelessWidget {
                                     ClipboardData(text: tool.argumentsJson));
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(
-                                    content: Text('Parameters copied'),
+                                    content: Text('参数已复制'),
                                     duration: Duration(seconds: 1),
                                   ),
                                 );
@@ -626,7 +626,7 @@ class _ToolInspectorSheet extends StatelessWidget {
                               child: Padding(
                                 padding: const EdgeInsets.all(2),
                                 child: Text(
-                                  'Copy',
+                                  '复制',
                                   style: TextStyle(
                                     fontSize: 10,
                                     color: tokens.accent,
@@ -664,7 +664,7 @@ class _ToolInspectorSheet extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'OUTPUT',
+                              '输出',
                               style: TextStyle(
                                 fontSize: 9.5,
                                 fontWeight: FontWeight.bold,
@@ -679,7 +679,7 @@ class _ToolInspectorSheet extends StatelessWidget {
                                     ClipboardData(text: tool.result!));
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(
-                                    content: Text('Output copied'),
+                                    content: Text('输出已复制'),
                                     duration: Duration(seconds: 1),
                                   ),
                                 );
@@ -687,7 +687,7 @@ class _ToolInspectorSheet extends StatelessWidget {
                               child: Padding(
                                 padding: const EdgeInsets.all(2),
                                 child: Text(
-                                  'Copy',
+                                  '复制',
                                   style: TextStyle(
                                     fontSize: 10,
                                     color: tokens.accent,
@@ -830,7 +830,7 @@ class _ThinkingState extends StatelessWidget {
           _PulsingDot(color: color),
           const SizedBox(width: 6),
           Text(
-            'Thinking & Reasoning...',
+            '正在思考与推理…',
             style: TextStyle(
               fontSize: 12,
               fontStyle: FontStyle.italic,
@@ -912,7 +912,7 @@ class _SpeedBadge extends StatelessWidget {
     if (speed != null && speed! > 0) {
       label = '${speed!.toStringAsFixed(1)} tok/s';
     } else if (isStreaming) {
-      label = 'streaming…';
+      label = '生成中…';
     } else if (completionTokens != null && completionTokens! > 0) {
       label = '$completionTokens tok';
     } else {

@@ -262,7 +262,7 @@ class _InteractiveImageCard extends StatelessWidget {
             );
           },
           errorBuilder: (context, error, stackTrace) =>
-              _errorPlaceholder(tokens, 'Error rendering generated image'),
+              _errorPlaceholder(tokens, '渲染生成图像出错'),
         ),
       );
     } else if (isRemote) {
@@ -288,7 +288,7 @@ class _InteractiveImageCard extends StatelessWidget {
             );
           },
           errorBuilder: (context, error, stackTrace) =>
-              _errorPlaceholder(tokens, 'Error loading network image'),
+              _errorPlaceholder(tokens, '加载网络图像出错'),
         ),
       );
     } else {
@@ -504,12 +504,12 @@ class _InteractiveImageCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Saved to Phone Gallery',
+                        '已保存到手机相册',
                         style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.white),
                       ),
                       SizedBox(height: 2),
                       Text(
-                        'Album: Pictures / PocketStrike',
+                        '相册路径：Pictures / PocketStrike',
                         style: TextStyle(fontSize: 11, color: Colors.white70),
                       ),
                     ],
@@ -528,7 +528,7 @@ class _InteractiveImageCard extends StatelessWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to save image: $e'),
+            content: Text('保存图像失败：$e'),
             backgroundColor: Colors.redAccent,
           ),
         );
@@ -543,14 +543,14 @@ class _InteractiveImageCard extends StatelessWidget {
         const channel = MethodChannel('com.pocketstrike.app/gallery');
         await channel.invokeMethod('shareImage', {
           'filePath': file.absolute.path,
-          'text': 'Created with PocketStrike AI',
+          'text': '由 PocketStrike AI 生成',
         });
       }
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to share image: $e'),
+            content: Text('分享图像失败：$e'),
             backgroundColor: Colors.redAccent,
           ),
         );
@@ -626,7 +626,7 @@ class _InteractiveImageCard extends StatelessWidget {
                             ),
                             child: IconButton(
                               icon: const Icon(Icons.share_rounded, color: Color(0xFF38BDF8), size: 18),
-                              tooltip: 'Share Image',
+                              tooltip: '分享图片',
                               onPressed: () => _shareImage(dialogCtx, file, uriStr),
                             ),
                           ),
@@ -645,7 +645,7 @@ class _InteractiveImageCard extends StatelessWidget {
                           ),
                           child: IconButton(
                             icon: const Icon(Icons.download_rounded, color: Colors.white, size: 20),
-                            tooltip: 'Save Image',
+                            tooltip: '保存图片',
                             onPressed: () => _downloadImage(dialogCtx, file, uriStr),
                           ),
                         ),
@@ -662,7 +662,7 @@ class _InteractiveImageCard extends StatelessWidget {
                           ),
                           child: IconButton(
                             icon: const Icon(Icons.close_rounded, color: Colors.white, size: 20),
-                            tooltip: 'Close',
+                            tooltip: '关闭',
                             onPressed: () => Navigator.of(dialogCtx).pop(),
                           ),
                         ),
@@ -685,7 +685,7 @@ class _InteractiveImageCard extends StatelessWidget {
                           onPressed: () => _downloadImage(dialogCtx, file, uriStr),
                           icon: const Icon(Icons.download_rounded, size: 16, color: Colors.white),
                           label: const Text(
-                            'Save to Gallery',
+                            '保存到相册',
                             style: TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
@@ -706,7 +706,7 @@ class _InteractiveImageCard extends StatelessWidget {
                             onPressed: () => _shareImage(dialogCtx, file, uriStr),
                             icon: const Icon(Icons.share_rounded, size: 16, color: Colors.white),
                             label: const Text(
-                              'Share',
+                              '分享',
                               style: TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
@@ -864,7 +864,7 @@ class _ModernMarkdownTableState extends State<_ModernMarkdownTable> {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        'TABLE (${widget.rows.length} rows · $columnCount cols)',
+                        '表格（${widget.rows.length} 行 · $columnCount 列）',
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
@@ -892,7 +892,7 @@ class _ModernMarkdownTableState extends State<_ModernMarkdownTable> {
                               size: 11, color: tokens.accent),
                           const SizedBox(width: 3),
                           Text(
-                            'Swipe',
+                            '滑动',
                             style: TextStyle(
                               fontSize: 9.5,
                               fontWeight: FontWeight.w600,
@@ -908,7 +908,7 @@ class _ModernMarkdownTableState extends State<_ModernMarkdownTable> {
                   // Expand Fullscreen Button
                   _TableActionBtn(
                     icon: Icons.open_in_full_rounded,
-                    tooltip: 'Expand Table',
+                    tooltip: '全屏展开表格',
                     onTap: () {
                       HapticFeedback.selectionClick();
                       _showFullScreenTableDialog(
@@ -923,7 +923,7 @@ class _ModernMarkdownTableState extends State<_ModernMarkdownTable> {
                   // Copy Table Button
                   _TableActionBtn(
                     icon: AppIcons.copy,
-                    tooltip: 'Copy Table',
+                    tooltip: '复制表格',
                     onTap: () {
                       HapticFeedback.lightImpact();
                       final tableMd = _generateMarkdownTable(
@@ -933,7 +933,7 @@ class _ModernMarkdownTableState extends State<_ModernMarkdownTable> {
                       Clipboard.setData(ClipboardData(text: tableMd));
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Table markdown copied to clipboard'),
+                          content: Text('Markdown 表格已复制到剪贴板'),
                           duration: Duration(seconds: 1),
                         ),
                       );
@@ -1267,14 +1267,14 @@ class _FullScreenTableSheetState extends State<_FullScreenTableSheet> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Table Viewer',
+                      '表格查看器',
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                       ),
                     ),
                     Text(
-                      '${filteredRows.length} rows · $columnCount columns',
+                      '${filteredRows.length} 行 · $columnCount 列',
                       style: TextStyle(
                         fontSize: 11.5,
                         color: tokens.textSecondary,
@@ -1293,7 +1293,7 @@ class _FullScreenTableSheetState extends State<_FullScreenTableSheet> {
                   Clipboard.setData(ClipboardData(text: csv));
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('Table copied as CSV (Excel format)'),
+                      content: Text('表格已复制为 CSV（Excel 格式）'),
                       duration: Duration(seconds: 1),
                     ),
                   );
@@ -1321,7 +1321,7 @@ class _FullScreenTableSheetState extends State<_FullScreenTableSheet> {
             onChanged: (val) => setState(() => _searchQuery = val),
             style: const TextStyle(fontSize: 13),
             decoration: InputDecoration(
-              hintText: 'Search within table…',
+              hintText: '在表格中搜索…',
               hintStyle: TextStyle(fontSize: 13, color: tokens.textSecondary),
               prefixIcon: Icon(Icons.search_rounded,
                   size: 16, color: tokens.textSecondary),

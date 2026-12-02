@@ -256,7 +256,7 @@ class ChatController extends StateNotifier<ChatState> {
       isGeneratingImage: isImageRequest,
       imageGenerationPrompt: isImageRequest ? trimmed : null,
       streamingText: '',
-      status: isImageRequest ? 'Generating image…' : 'Thinking…',
+      status: isImageRequest ? '正在生成图像…' : '正在思考…',
       steps: const [],
       clearError: true,
     );
@@ -524,7 +524,7 @@ class ChatController extends StateNotifier<ChatState> {
           ));
           state = state.copyWith(
             steps: List.unmodifiable(steps),
-            status: 'Running ${call.name}…',
+            status: '正在运行 ${call.name}…',
           );
           break;
         case AgentToolCallCompletedEvent(:final call, :final result, :final isError):
@@ -537,7 +537,7 @@ class ChatController extends StateNotifier<ChatState> {
           ));
           state = state.copyWith(
             steps: List.unmodifiable(steps),
-            status: 'Reasoning…',
+            status: '正在推理…',
           );
           await _persistMessage(
             conversationId,
@@ -559,7 +559,7 @@ class ChatController extends StateNotifier<ChatState> {
           ));
           state = state.copyWith(
             steps: List.unmodifiable(steps),
-            status: 'Denied ${call.name}',
+            status: '已拒绝 ${call.name}',
           );
           break;
         case AgentAssistantMessageEvent(:final message):
